@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tefsir Rehberi | تفسير</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600&display=swap');
+
+  :root {
+    --sage: #b5c9b5;
+    --mint: #d4e8d4;
+    --foam: #e8f5e8;
+    --dew: #f2faf2;
+    --moss: #8aab8a;
+    --deep: #5a7a5a;
+    --petal: #e0eee0;
+    --blossom: #c8dfc8;
+    --text: #2d3d2d;
+    --muted: #6a836a;
+    --white: #f8fff8;
+    --accent: #a8c5a0;
+    --gold: #c9b97a;
+    --gold-light: #e8dfa0;
+    --shadow: rgba(90,122,90,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Space Mono', monospace;
+    background: var(--dew);
+    color: var(--text);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(181,201,181,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(168,197,160,0.2) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238aab8a' fill-opacity='0.04'%3E%3Cpath d='M30 0c1.1 0 2 .9 2 2v4c4.4.5 8.4 2.3 11.6 5L47 7.6c.8-.8 2-.8 2.8 0l2.6 2.6c.8.8.8 2 0 2.8L49 16.4c2.7 3.2 4.5 7.2 5 11.6h4c1.1 0 2 .9 2 2v3.6c0 1.1-.9 2-2 2h-4c-.5 4.4-2.3 8.4-5 11.6l3.4 3.4c.8.8.8 2 0 2.8l-2.6 2.6c-.8.8-2 .8-2.8 0L44 52.4C40.8 55.1 36.8 56.9 32.4 57.4V62c0 1.1-.9 2-2 2h-4c-1.1 0-2-.9-2-2v-4.6C20.2 56.9 16.2 55.1 13 52.4l-3.4 3.4c-.8.8-2 .8-2.8 0L4.2 53.2c-.8-.8-.8-2 0-2.8L7.6 47C4.9 43.8 3.1 39.8 2.6 35.4H0c-1.1 0-2-.9-2-2v-3.6c0-1.1.9-2 2-2h2.6C3.1 23.4 4.9 19.4 7.6 16.2L4.2 12.8c-.8-.8-.8-2 0-2.8L6.8 7.4c.8-.8 2-.8 2.8 0L13 10.8C16.2 8.1 20.2 6.3 24.6 5.8V2c0-1.1.9-2 2-2H30z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: linear-gradient(135deg, var(--sage) 0%, var(--moss) 60%, var(--deep) 100%);
+    padding: 2.5rem 2rem 2rem;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px var(--shadow);
+  }
+
+  .header-deco {
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    letter-spacing: 0.4em;
+    margin-bottom: 0.4rem;
+    opacity: 0.85;
+  }
+
+  header h1 {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1.4rem, 4vw, 2.2rem);
+    color: var(--white);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.2);
+  }
+
+  header p.subtitle {
+    font-size: 0.78rem;
+    color: var(--mint);
+    margin-top: 0.4rem;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── LANGUAGE TOGGLE ── */
+  .lang-bar {
+    background: var(--deep);
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+    padding: 0.5rem 1.5rem;
+  }
+
+  .lang-btn {
+    background: transparent;
+    border: 1px solid var(--mint);
+    color: var(--mint);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    transition: all 0.2s;
+  }
+
+  .lang-btn.active, .lang-btn:hover {
+    background: var(--mint);
+    color: var(--deep);
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--petal);
+    border-bottom: 2px solid var(--blossom);
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  nav span.nav-label {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+  }
+
+  nav a {
+    display: inline-block;
+    background: var(--white);
+    border: 1px solid var(--sage);
+    color: var(--deep);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+
+  nav a:hover {
+    background: var(--sage);
+    color: var(--white);
+    border-color: var(--moss);
+  }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    padding: 1.2rem 1.5rem;
+    background: var(--foam);
+    border-bottom: 1px solid var(--blossom);
+    display: flex;
+    gap: 0.8rem;
+    align-items: center;
+  }
+
+  .search-wrap input {
+    flex: 1;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    border: 1.5px solid var(--sage);
+    background: var(--white);
+    color: var(--text);
+    padding: 0.55rem 1rem;
+    border-radius: 25px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-wrap input:focus { border-color: var(--moss); }
+  .search-wrap input::placeholder { color: var(--muted); opacity: 0.7; }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem 4rem;
+  }
+
+  /* ── SECTION GROUP ── */
+  .section-group {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    cursor: pointer;
+    padding: 1rem 1.2rem;
+    background: linear-gradient(135deg, var(--sage), var(--mint));
+    border-radius: 16px 16px 0 0;
+    border: 1.5px solid var(--moss);
+    border-bottom: none;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .section-header:hover {
+    background: linear-gradient(135deg, var(--moss), var(--sage));
+  }
+
+  .section-icon { font-size: 1.4rem; }
+
+  .section-title-wrap { flex: 1; }
+
+  .section-title {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--deep);
+    letter-spacing: 0.08em;
+  }
+
+  .section-title-en {
+    font-size: 0.68rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-top: 0.1rem;
+  }
+
+  .section-count {
+    font-size: 0.65rem;
+    background: var(--deep);
+    color: var(--mint);
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+  }
+
+  .toggle-arrow {
+    font-size: 0.9rem;
+    color: var(--deep);
+    transition: transform 0.3s;
+  }
+
+  .section-body {
+    border: 1.5px solid var(--moss);
+    border-top: none;
+    border-radius: 0 0 16px 16px;
+    background: var(--white);
+    overflow: hidden;
+  }
+
+  .section-body.collapsed { display: none; }
+
+  /* ── VERSE CARD ── */
+  .verse-card {
+    border-bottom: 1px solid var(--petal);
+    padding: 1.2rem 1.2rem;
+    transition: background 0.15s;
+  }
+
+  .verse-card:last-child { border-bottom: none; }
+  .verse-card:hover { background: var(--foam); }
+
+  .verse-ref {
+    display: inline-block;
+    font-size: 0.62rem;
+    background: var(--gold-light);
+    color: #6b5a1e;
+    border: 1px solid var(--gold);
+    padding: 0.18rem 0.6rem;
+    border-radius: 20px;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.7rem;
+  }
+
+  .verse-arabic {
+    font-family: 'Noto Naskh Arabic', serif;
+    font-size: 1.45rem;
+    line-height: 2.1;
+    color: var(--deep);
+    text-align: right;
+    direction: rtl;
+    margin-bottom: 0.8rem;
+    background: var(--dew);
+    padding: 0.8rem 1rem;
+    border-radius: 10px;
+    border-right: 3px solid var(--moss);
+  }
+
+  .verse-transliteration {
+    font-size: 0.72rem;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+    letter-spacing: 0.03em;
+  }
+
+  .verse-tabs {
+    display: flex;
+    gap: 0.4rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 1px solid var(--petal);
+    padding-bottom: 0.5rem;
+  }
+
+  .vtab {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 15px;
+    border: 1px solid var(--sage);
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Space Mono', monospace;
+    letter-spacing: 0.08em;
+    transition: all 0.15s;
+  }
+
+  .vtab.active {
+    background: var(--sage);
+    color: var(--deep);
+    border-color: var(--moss);
+    font-weight: 700;
+  }
+
+  .vtab-content { display: none; }
+  .vtab-content.active { display: block; }
+
+  .verse-tr-text {
+    font-size: 0.8rem;
+    line-height: 1.75;
+    color: var(--text);
+    padding: 0.4rem 0;
+  }
+
+  .verse-tafsir {
+    font-size: 0.76rem;
+    line-height: 1.8;
+    color: var(--text);
+    padding: 0.5rem 0.8rem;
+    background: var(--foam);
+    border-left: 3px solid var(--sage);
+    border-radius: 0 8px 8px 0;
+  }
+
+  .verse-en-text {
+    font-size: 0.78rem;
+    line-height: 1.75;
+    color: var(--text);
+    padding: 0.4rem 0;
+    font-style: italic;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    background: var(--foam);
+    border-bottom: 1px solid var(--blossom);
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .stat span {
+    color: var(--deep);
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    border-top: 1px solid var(--blossom);
+  }
+
+  /* ── KAWAII DECORATIONS ── */
+  .kawaii-deco {
+    text-align: center;
+    font-size: 1.2rem;
+    padding: 0.5rem;
+    opacity: 0.5;
+    letter-spacing: 0.3em;
+  }
+
+  /* No results */
+  .no-results {
+    text-align: center;
+    padding: 3rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.1rem; }
+    .verse-arabic { font-size: 1.2rem; }
+    main { padding: 1rem 0.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-deco">✿ ❀ ✿</div>
+  <h1 id="main-title">📖 Tefsir Rehberi</h1>
+  <p class="subtitle" id="main-subtitle">✦ Kuran-ı Kerim Ayet Tefsiri ✦</p>
+</header>
+
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('tr')" id="btn-tr">TR</button>
+  <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+</div>
+
+<div class="stats-bar">
+  <div class="stat" id="stat-groups">Gruplar: <span id="grp-count">0</span></div>
+  <div class="stat" id="stat-verses">Ayetler: <span id="ver-count">0</span></div>
+  <div class="stat">✿ <span id="stat-text">Ayet Rehberi</span> ✿</div>
+</div>
+
+<div class="search-wrap">
+  <input type="text" id="searchInput" placeholder="🔍  Ayet, sure veya konu ara..." oninput="filterContent(this.value)" />
+</div>
+
+<nav>
+  <span class="nav-label" id="nav-label">GRUPLAR ›</span>
+  <div id="nav-links"></div>
+</nav>
+
+<main id="main-content"></main>
+
+<div class="kawaii-deco">✿ ❀ ✿ ❀ ✿</div>
+<footer id="footer-text">
+  ✦ Tefsir Rehberi — Kuran-ı Kerim Çalışma Aracı ✦<br>
+  <span style="opacity:0.6">Bilgi kaynağı: Klasik tefsir eserleri (Taberî, İbn Kesîr, Elmalılı, Diyanet)</span>
+</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const GROUPS = [
+  {
+    id: "haram-helal",
+    icon: "🌿",
+    title: { tr: "Haram & Helal", en: "Forbidden & Permitted" },
+    verses: [
+      { ref: "2:173", arabic: "إِنَّمَا حَرَّمَ عَلَيْكُمُ الْمَيْتَةَ وَالدَّمَ وَلَحْمَ الْخِنزِيرِ وَمَا أُهِلَّ بِهِ لِغَيْرِ اللَّهِ فَمَنِ اضْطُرَّ غَيْرَ بَاغٍ وَلَا عَادٍ فَلَا إِثْمَ عَلَيْهِ إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", transliteration: "İnnemâ harrame aleykumul-meytete ved-deme ve lahmel-hınzîri ve mâ uhille bihî li-gayrillâh, femenidturra gayra bâğin velâ âdin felâ isme aleyh, innallâhe gafûrun rahîm.", tr: "Allah size yalnızca şunları haram kıldı: leşi, kanı, domuz etini ve Allah'tan başkası adına kesileni. Ama kim bunlardan yemek zorunda kalırsa, haddi aşmamak ve zaruret miktarını geçmemek şartıyla, üzerine bir günah yoktur. Şüphesiz Allah çok bağışlayandır, çok merhamet edendir.", en: "He has only forbidden to you dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah. But whoever is forced [by necessity], neither desiring [it] nor transgressing [its limit] — then indeed, Allah is Forgiving and Merciful.", tafsir: "Bu ayet, İslam'ın haram kıldığı dört temel besini açıklamaktadır. Zaruret hali (ıztırar), can kaybını önlemek için zorunlu olan en az miktarla sınırlıdır. Haddi aşmamak, haramı zevk için yememek; azgınlık yapmamak ise ihtiyaç olmaksızın tüketmemek anlamına gelir. Allah'ın merhameti, zorunlu hallerde kullarına kolaylık tanımasında tecelli eder." },
+      { ref: "2:182", arabic: "فَمَنْ خَافَ مِن مُّوصٍ جَنَفًا أَوْ إِثْمًا فَأَصْلَحَ بَيْنَهُمْ فَلَا إِثْمَ عَلَيْهِ إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", transliteration: "Femen hâfe min mûsın canefen ev ismen fe-aslaha beynahum felâ isme aleyh, innallâhe gafûrun rahîm.", tr: "Kim vasiyeti yapanın bir haksızlığa ya da günaha saplanmasından endişe eder de onları barıştırırsa, üzerine bir günah yoktur. Şüphesiz Allah çok bağışlayandır, çok merhamet edendir.", en: "But if one fears from the bequeather [some] error or sin and corrects that which is between them, there is no sin upon him. Indeed, Allah is Forgiving and Merciful.", tafsir: "Vasiyette haksızlık yapıldığı görüldüğünde arabuluculuk yapmak caizdir. İbn Abbas'a göre 'cânef', kasıtsız hata; 'ism' ise kasıtlı günah anlamına gelir. Varisler arasında adaletin sağlanması İslam'ın temel ilkelerindendir." },
+      { ref: "2:185", arabic: "شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ وَبَيِّنَاتٍ مِّنَ الْهُدَى وَالْفُرْقَانِ فَمَن شَهِدَ مِنكُمُ الشَّهْرَ فَلْيَصُمْهُ", transliteration: "Şehru ramazânellezî unzile fîhil-kur'ânu huden linnâsi ve beyyinâtin minel-hudâ vel-furkân, femen şehide minkumush-şehra felyasumh.", tr: "Ramazan ayı, insanlara rehber olan, doğruyu ve yanlışı birbirinden ayırt eden açık delillerle dolu Kuran'ın indirildiği aydır. Öyleyse içinizden kim bu aya ulaşırsa onu oruçlu geçirsin.", en: "The month of Ramadhan [is that] in which was revealed the Quran, a guidance for the people and clear proofs of guidance and criterion. So whoever sights [the new moon of] the month, let him fast it.", tafsir: "Ramazan orucunun farz kılınmasının temel gerekçesi olarak Kuran'ın bu ayda indirilmiş olması gösterilmektedir. 'Furkan', hakkı batıldan ayırt eden anlamına gelir. Ayetin devamında yolcu ve hastalar için ruhsat verilmesi, İslam'ın kolaylaştırıcı ruhunu yansıtır." },
+      { ref: "2:267", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا أَنفِقُوا مِن طَيِّبَاتِ مَا كَسَبْتُمْ وَمِمَّا أَخْرَجْنَا لَكُم مِّنَ الْأَرْضِ وَلَا تَيَمَّمُوا الْخَبِيثَ مِنْهُ تُنفِقُونَ", transliteration: "Yâ eyyuhelledhîne âmenû enfiku min tayyibâti mâ kesabtum ve mimmâ ahracnâ lekum minel-ard, velâ teyemmemus-habîse minhu tunfikûn.", tr: "Ey iman edenler! Kazandığınız şeylerin ve yerden sizin için çıkardığımız şeylerin iyisinden harcayın. Kendinizin göz yummadan alamayacağınız kötü olanı vermeye kalkmayın.", en: "O you who have believed, spend from the good things which you have earned and from that which We have produced for you from the earth. And do not aim toward the defective therefrom, spending [from that].", tafsir: "İnfakta (harcama/sadaka) kaliteli ve helal mal vermek esastır. Kötü, bozuk ya da değersiz şeyleri Allah yolunda harcamak riyakarlıktır. İbn Mesud'dan rivayet edildiğine göre sahabe, hurmaların en iyisini infak etmeye özen gösterirdi." },
+      { ref: "3:28", arabic: "لَّا يَتَّخِذِ الْمُؤْمِنُونَ الْكَافِرِينَ أَوْلِيَاءَ مِن دُونِ الْمُؤْمِنِينَ وَمَن يَفْعَلْ ذَٰلِكَ فَلَيْسَ مِنَ اللَّهِ فِي شَيْءٍ إِلَّا أَن تَتَّقُوا مِنْهُمْ تُقَاةً", transliteration: "Lâ yettehizil-mu'minûnel-kâfirîne evliyâe min dunil-mu'minîn, ve men yef'al dhâlike feleyse minallâhi fî shey'in illâ en tettekû minhum tuqât.", tr: "Mü'minler, mü'minleri bırakıp kafirleri dost edinmesin. Bunu yapan, Allah'tan uzaklaşmış olur; ancak onlardan bir tehlike gelmesininden sakınmanız başkadır.", en: "Let not believers take disbelievers as allies rather than believers. And whoever [of you] does that has nothing with Allah, except when taking precaution against them in prudence.", tafsir: "Bu ayet mü'minlerin özellikle dini meselelerde kafirleri velî (dost, yardımcı, sırdaş) olarak seçmemesi gerektiğini bildirir. Takiyye istisnası, baskı ortamında zorunlu durumlarda geçici koruma amaçlı gizlemedir; bu meşru bir ruhsattır." },
+      { ref: "4:16", arabic: "وَاللَّذَانِ يَأْتِيَانِهَا مِنكُمْ فَآذُوهُمَا فَإِن تَابَا وَأَصْلَحَا فَأَعْرِضُوا عَنْهُمَا إِنَّ اللَّهَ كَانَ تَوَّابًا رَّحِيمًا", transliteration: "Vellezâni ye'tiyânihâ minkum fe-âdhûhumâ, fe-in tâbâ ve aslahâ fe-a'ridû anhuma, innallâhe kâne tevvâben rahîmâ.", tr: "İçinizden bu suçu işleyen iki kişiyi de cezalandırın. Eğer tövbe edip durumlarını düzeltirlerse onlardan vazgeçin. Şüphesiz Allah tövbeleri çok kabul edendir, çok merhamet edendir.", en: "And the two who commit it among you, dishonor them both. But if they repent and correct themselves, leave them alone. Indeed, Allah is ever Accepting of repentance and Merciful.", tafsir: "Fuhuş suçu için belirlenen bu erken dönem cezası (îzâ) Nisa 15. ayetle irtibatlıdır. Müfessirler bu ayetin Nur suresinin 2. ayetiyle neshedildiği görüşündedir. Tövbenin kapısının açık tutulması İslam'ın af ve ıslah ilkesini yansıtır." },
+      { ref: "4:22", arabic: "وَلَا تَنكِحُوا مَا نَكَحَ آبَاؤُكُم مِّنَ النِّسَاءِ إِلَّا مَا قَدْ سَلَفَ إِنَّهُ كَانَ فَاحِشَةً وَمَقْتًا وَسَاءَ سَبِيلًا", transliteration: "Velâ tankihû mâ nekaha âbâukum minen-nisâi illâ mâ kad selef, innehû kâne fâhışeten ve makten ve sâe sebîlâ.", tr: "Babalarınızın nikahladığı kadınlarla evlenmeyin; geçmişte olanlar hariç. Şüphesiz bu, bir edepsizlik, Allah'ın gazabını kazandıran ve kötü bir yoldur.", en: "And do not marry those your fathers married, except what has already occurred. Indeed, it was an immorality and hateful [to Allah] and was evil as a way.", tafsir: "Cahiliye döneminde üvey anne ile evlenmek mirastan sayılır ve nikah-ı makt (iğrenç nikah) olarak adlandırılırdı. Bu yasak, aile içi mahremiyeti ve nesep düzenini koruma amacı taşır. 'İllâ mâ kad selef' ifadesi geçmişte cahiliye döneminde yapılanları affettiğine işaret eder." },
+      { ref: "5:3", arabic: "حُرِّمَتْ عَلَيْكُمُ الْمَيْتَةُ وَالدَّمُ وَلَحْمُ الْخِنزِيرِ وَمَا أُهِلَّ لِغَيْرِ اللَّهِ بِهِ وَالْمُنْخَنِقَةُ وَالْمَوْقُوذَةُ وَالْمُتَرَدِّيَةُ وَالنَّطِيحَةُ وَمَا أَكَلَ السَّبُعُ إِلَّا مَا ذَكَّيْتُمْ", transliteration: "Hurrimet aleykumul-meytetu ved-demu ve lahmul-hınzîri ve mâ uhille li-gayrillâhi bihi vel-munhaniqatu vel-mevqûzetu vel-mutereddiyetu ven-natîhatu ve mâ ekeles-sebuu illâ mâ zekkeytum.", tr: "Size şunlar haram kılındı: leş, kan, domuz eti, Allah'tan başkası adına kesilen, boğulmuş, vurulmuş, yukarıdan düşmüş, boynuzlanmış ve yırtıcı hayvan tarafından parçalanmış hayvanlar; ancak canı çıkmadan yetişip kestikleriniz helaldir.", en: "Prohibited to you are dead animals, blood, the flesh of swine, and that which has been dedicated to other than Allah, and [those animals] killed by strangling or by a violent blow or by a head-long fall or by the goring of horns, and those from which a wild animal has eaten, except what you [are able to] slaughter [before its death].", tafsir: "Maide suresinin 3. ayeti haram etleri en kapsamlı biçimde listeleyen ayettir. 'Boğulmuş' gibi anormal ölümler leş hükmündedir. Yetişip kesmek (tezkiye) ile bu hayvanlar helal hale gelir. Ayet aynı zamanda 'dini bugün kemale erdirdim' müjdesini de içerir." },
+      { ref: "5:93", arabic: "لَيْسَ عَلَى الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ جُنَاحٌ فِيمَا طَعِمُوا إِذَا مَا اتَّقَوا وَّآمَنُوا وَعَمِلُوا الصَّالِحَاتِ", transliteration: "Leyse alellezîne âmenû ve amilus-sâlihâti cunâhun fîmâ taimû idhâ mettakav ve âmenû ve amilus-sâlihât.", tr: "İman edip salih amel işleyenlere, takvayı benimseyip inanmalarını ve salih ameller işlemelerini sürdürdükleri sürece, daha önce yediklerinden dolayı bir günah yoktur.", en: "There is not upon those who believe and do righteousness [any] blame concerning what they have eaten [in the past] if they [now] fear Allah and believe and do righteous deeds.", tafsir: "İçki yasağı geldiğinde sahabeler önceki içkiden sorumlu tutulup tutulmayacaklarını sordular; bu ayet nazil oldu. Hüküm değişikliklerinde geriye dönük sorumluluk yoktur; kişi yasak öncesinde işlediklerinden hesaba çekilmez." },
+      { ref: "5:98", arabic: "اعْلَمُوا أَنَّ اللَّهَ شَدِيدُ الْعِقَابِ وَأَنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", transliteration: "İ'lemû ennallâhe şedîdul-ikâb ve ennallâhe gafûrun rahîm.", tr: "Bilin ki Allah'ın cezası çok şiddetlidir; ama Allah çok bağışlayan, çok merhamet edendir.", en: "Know that Allah is severe in penalty and that Allah is Forgiving and Merciful.", tafsir: "Bu kısa ama derin ayet Kur'an'ın en önemli denge ilkelerinden birini ortaya koyar: ilahi adalet (şiddetli azap) ile ilahi merhamet (gafûr, rahîm) birlikte anılır. Bu denge, kulda hem korku (havf) hem de umut (recâ) duygusunu canlı tutar." },
+      { ref: "6:54", arabic: "وَإِذَا جَاءَكَ الَّذِينَ يُؤْمِنُونَ بِآيَاتِنَا فَقُلْ سَلَامٌ عَلَيْكُمْ كَتَبَ رَبُّكُمْ عَلَى نَفْسِهِ الرَّحْمَةَ أَنَّهُ مَنْ عَمِلَ مِنكُمْ سُوءًا بِجَهَالَةٍ ثُمَّ تَابَ مِن بَعْدِهِ وَأَصْلَحَ فَأَنَّهُ غَفُورٌ رَّحِيمٌ", transliteration: "Ve idhâ câekelledhîne yu'minûne bi-âyâtinâ fekul selâmun aleykum, ketebe rabbukum alâ nefsihir-rahmete ennehu men amile minkum sûen bi-cehâletin summe tâbe min ba'dihi ve asleha fe-ennehu gafûrun rahîm.", tr: "Ayetlerimize inananlar sana geldiğinde, de ki: 'Selam üzerinize olsun!' Rabbiniz kendine merhameti yazdı: içinizden biri cahillik edip kötülük işler, sonra tövbe edip düzelirse, şüphesiz Allah çok bağışlayan, çok merhamet edendir.", en: "And when those come to you who believe in Our verses, say, 'Peace be upon you. Your Lord has decreed upon Himself mercy: that any of you who does wrong out of ignorance and then repents after that and corrects himself — indeed, He is Forgiving and Merciful.'", tafsir: "Allah'ın merhameti 'kendine farz kılması' ifadesiyle vurgulanmıştır; bu muazzam bir beyan. Cehalet burada salt bilgisizlik değil, nefsin arzu ve hevesine yenik düşmek anlamındadır. Tövbenin peşine 'ıslah' (durumu düzeltme) koşulması tövbenin pratik boyutuna dikkat çeker." },
+      { ref: "6:55", arabic: "وَكَذَٰلِكَ نُفَصِّلُ الْآيَاتِ وَلِتَسْتَبِينَ سَبِيلُ الْمُجْرِمِينَ", transliteration: "Ve kedhâlike nufessılul-âyâti ve li-testebîne sebîlul-mucrimîn.", tr: "İşte böylece ayetleri ayrıntılı biçimde açıklarız; suçluların yolu ortaya çıksın diye.", en: "And thus do We detail the verses, and [it is] so the way of the criminals will become evident.", tafsir: "Allah'ın ayetleri açıklamasının hikmetlerinden biri, hak ile batılın, suçlunun yoluyla müminlerin yolunun birbirinden net biçimde ayrışmasıdır. Bu ayrışma, insanların bilinçli tercih yapabilmesi için gereklidir." },
+      { ref: "6:119", arabic: "وَمَا لَكُمْ أَلَّا تَأْكُلُوا مِمَّا ذُكِرَ اسْمُ اللَّهِ عَلَيْهِ وَقَدْ فَصَّلَ لَكُم مَّا حَرَّمَ عَلَيْكُمْ إِلَّا مَا اضْطُرِرْتُمْ إِلَيْهِ", transliteration: "Ve mâ lekum ellâ te'kulû mimmâ dhukirasmullâhi aleyhi ve kad fassale lekum mâ harrame aleykum illâ madturirtum ileyh.", tr: "Üzerine Allah'ın adı anılmış olanlardan yememeniz için size ne oluyor? Oysa O, zorunda kaldığınız haller dışında size neleri haram kıldığını ayrıntılarıyla açıklamıştır.", en: "And why should you not eat of that upon which the name of Allah has been mentioned while He has explained in detail to you what He has forbidden you, excepting that to which you are compelled.", tafsir: "Bismillah ile kesilen hayvanın eti helal olduğuna dair temel referans ayetlerden biridir. Allah'ın hükümlerini zorlaştırmamalı; O neyin haram olduğunu açıkça bildirmiştir. Zaruret prensibi burada da geçerlidir." },
+      { ref: "6:145", arabic: "قُل لَّا أَجِدُ فِي مَا أُوحِيَ إِلَيَّ مُحَرَّمًا عَلَىٰ طَاعِمٍ يَطْعَمُهُ إِلَّا أَن يَكُونَ مَيْتَةً أَوْ دَمًا مَّسْفُوحًا أَوْ لَحْمَ خِنزِيرٍ فَإِنَّهُ رِجْسٌ أَوْ فِسْقًا أُهِلَّ لِغَيْرِ اللَّهِ بِهِ", transliteration: "Kul lâ ecidu fî mâ uhiye ileyye muharramen alâ tâimin yat'amuhu illâ en yekûne meyteten ev demen mesfûhan ev lahme hınzîrin fe-innehu ricsun ev fiskan uhille li-gayrillâhi bih.", tr: "De ki: 'Bana vahyolunanlar içinde yiyecek olarak yasak edilmiş bir şey bulamıyorum; leş, akıtılmış kan, domuz eti ya da Allah'tan başkası adına kesilen fısk olan şey bunların dışında.'", en: "Say, 'I do not find within what was revealed to me [anything] forbidden to one who would eat it unless it be a dead animal or blood spilled out or the flesh of swine — for indeed, it is impure — or it be [that slaughtered in] disobedience, dedicated to other than Allah.'", tafsir: "Hz. Peygamber'e vahiy yoluyla gelen haramlara atıfla, sınırlı sayıda şeyin haram olduğu vurgulanır. 'Riçs' kelimesi hem fiziksel hem manevi pisliktir. Bu ayet helal gıdanın esas, haramın istisna olduğunu pekiştirir." },
+      { ref: "16:119", arabic: "ثُمَّ إِنَّ رَبَّكَ لِلَّذِينَ عَمِلُوا السُّوءَ بِجَهَالَةٍ ثُمَّ تَابُوا مِن بَعْدِ ذَٰلِكَ وَأَصْلَحُوا إِنَّ رَبَّكَ مِن بَعْدِهَا لَغَفُورٌ رَّحِيمٌ", transliteration: "Summe inne rabbeke lilledhîne amilûs-sûe bi-cehâletin summe tâbû min ba'di dhâlike ve aslahû inne rabbeke min ba'dihâ le-gafûrun rahîm.", tr: "Sonra, şüphesiz Rabbin; cahillik ederek kötülük işleyen, ardından tövbe edip durumlarını düzeltenler için —işte Rabbin bunların ardından gerçekten çok bağışlayan, çok merhamet edendir.", en: "Then, indeed your Lord, to those who have done wrong out of ignorance and then repent after that and correct themselves — indeed, your Lord, thereafter, is Forgiving and Merciful.", tafsir: "Benzer ifadeler Kuran'da birden fazla yerde tekrarlanır; bu, tövbenin kapısının daima açık olduğunun altını çizmek içindir. Cahilliğin özrü tanınmakla birlikte tövbe ile ıslah zorunlu tutulmaktadır." },
+      { ref: "24:4", arabic: "وَالَّذِينَ يَرْمُونَ الْمُحْصَنَاتِ ثُمَّ لَمْ يَأْتُوا بِأَرْبَعَةِ شُهَدَاءَ فَاجْلِدُوهُمْ ثَمَانِينَ جَلْدَةً وَلَا تَقْبَلُوا لَهُمْ شَهَادَةً أَبَدًا", transliteration: "Vellezîne yermûnel-muhsanâti summe lem ye'tû bi-erba'ati şuhedâe faclıdûhum thamânîne celdeten ve lâ takbalû lehum şehâdeten ebedâ.", tr: "İffetli kadınlara iftira atıp dört şahit getiremeyenlere seksen değnek vurun ve artık onların şahadetini hiçbir zaman kabul etmeyin.", en: "And those who accuse chaste women and then do not produce four witnesses — lash them with eighty lashes and do not accept from them testimony ever after.", tafsir: "Kazif (iftira) haddinin temeli. Dört şahit şartı, zinayı ispat etmenin son derece güç kılınmasını sağlar; böylece toplumun iffetine yönelik asılsız suçlamalar ağır yaptırıma bağlanmış olur. Bu, İslam hukukunda şeref ve iffet korumasının ne kadar önemli tutulduğunu gösterir." },
+      { ref: "24:33", arabic: "وَلْيَسْتَعْفِفِ الَّذِينَ لَا يَجِدُونَ نِكَاحًا حَتَّىٰ يُغْنِيَهُمُ اللَّهُ مِن فَضْلِهِ", transliteration: "Velyesta'fifillezîne lâ yecidûne nikâhan hattâ yagniyehumullâhu min fadlih.", tr: "Nikah imkânı bulamayanlar ise Allah onları lütfuyla zenginleştirene kadar iffetlerini korusunlar.", en: "But let them who find not [the means for] marriage abstain [from sexual relations] until Allah enriches them from His bounty.", tafsir: "Evliliğe güç yetiremeyen gençlere yönelik pratik bir direktif. 'İstiafa' (iffetini korumak) oruç tutmak da dahil her türlü yöntemle şehveti dizginlemeyi kapsar. Allah'ın ihsan edeceğine duyulan güven, sabrı kolaylaştıran ruhsal destektir." },
+    ]
+  },
+  {
+    id: "kibir-ucub",
+    icon: "🌸",
+    title: { tr: "Kibir & Ucub", en: "Arrogance & Vanity" },
+    verses: [
+      { ref: "25:25", arabic: "وَيَوْمَ تَشَقَّقُ السَّمَاءُ بِالْغَمَامِ وَنُزِّلَ الْمَلَائِكَةُ تَنزِيلًا", transliteration: "Ve yevme teşaqqaqus-semâu bil-gamâmi ve nuzzilel-melâiketu tenzîlâ.", tr: "O gün gökyüzü bulutlarla yarılır ve melekler bölük bölük indirilir.", en: "And the Day the heaven splits open with [emerging] clouds, and the angels are sent down in successive descent.", tafsir: "Kıyamet günü dehşetini tasvir eden bu ayet, dünya hayatındaki kibrin hiçbir karşılığının kalmayacağını ima eder. Meleklerin inişi hesap gününün başlangıcına işarettir." },
+      { ref: "25:30", arabic: "وَقَالَ الرَّسُولُ يَا رَبِّ إِنَّ قَوْمِي اتَّخَذُوا هَٰذَا الْقُرْآنَ مَهْجُورًا", transliteration: "Ve kâler-resûlu yâ rabbi inne kavmittehazû hâzel-kur'âne mehcûrâ.", tr: "Peygamber şöyle dedi: 'Ey Rabbim! Kavmim bu Kuran'ı terk edilmiş saydı.'", en: "And the Messenger has said, 'O my Lord, indeed my people have taken this Quran as [a thing] abandoned.'", tafsir: "Kibir ve gururun en büyük tezahürlerinden biri Kuran'ı terk etmektir. Peygamber'in bu şikayeti kıyamet günü Allah'a arz edilecektir. Kuran'ı okumamak, anlamaya çalışmamak veya hükümleriyle amel etmemek farklı 'terk' biçimleridir." },
+      { ref: "25:34", arabic: "الَّذِينَ يُحْشَرُونَ عَلَىٰ وُجُوهِهِمْ إِلَىٰ جَهَنَّمَ أُولَٰئِكَ شَرٌّ مَّكَانًا وَأَضَلُّ سَبِيلًا", transliteration: "Ellezîne yuhşerûne alâ vucûhihim ilâ cehenneme ulâike şerrun mekânen ve edallu sebîlâ.", tr: "Yüzüstü sürünerek cehenneme toplanacak olanlar: işte onlar yer bakımından en kötüsü ve yol bakımından en sapkınıdır.", en: "Those who are gathered toward Hell upon their faces — they are worst in position and most astray in path.", tafsir: "Müşrik ve kibirlilerin yüzüstü haşrolması, dünyada yüzlerini (itibarlarını) ne kadar yüceltmeye çalıştıklarıyla çarpıcı bir tezat oluşturur. Kibir, sapkınlığın somut işaretlerinden biridir." },
+      { ref: "25:40", arabic: "وَلَقَدْ أَتَوْا عَلَى الْقَرْيَةِ الَّتِي أُمْطِرَتْ مَطَرَ السَّوْءِ أَفَلَمْ يَكُونُوا يَرَوْنَهَا بَلْ كَانُوا لَا يَرْجُونَ نُشُورًا", transliteration: "Ve lekad etev alel-karyetilletî umtirat matares-sevi, e fe lem yekûnû yrevnehâ bel kânû lâ yercûne nushûrâ.", tr: "Andolsun, o kötü yağmura maruz kalmış kente uğramışlardır; hâlâ görmüyorlar mıydı? Hayır, onlar diriliş ümidi taşımıyorlardı.", en: "And they have already passed by the town which was showered with a rain of evil. Then have they not seen it? But they were not expecting resurrection.", tafsir: "Lut kavminin helak edildiği şehre kast edilir. Kibir ve azgınlık tarihsel ibretleri görmezden gelmeye yol açar. Ahirete inanmamak, dünyevi kibrin beslendiği zemindir." },
+      { ref: "58:2", arabic: "الَّذِينَ يُظَاهِرُونَ مِنكُم مِّن نِّسَائِهِم مَّا هُنَّ أُمَّهَاتِهِمْ إِنْ أُمَّهَاتُهُمْ إِلَّا اللَّائِي وَلَدْنَهُمْ", transliteration: "Ellezîne yuzâhirûne minkum min nisâihim mâ hunne ummehâtihim, in ummehâtuhum illellâî velednahum.", tr: "İçinizden eşlerine zıhar yapanlar bilmelidir ki, eşleri onların anneleri değildir; anneleri ancak kendilerini doğuranlardır.", en: "Those who pronounce zihar among you [to separate] from their wives — they are not [thereby] their mothers. Their mothers are none but those who gave birth to them.", tafsir: "Zıhar, cahiliye döneminde boşanmanın bir türüdür; erkek eşine 'Sen bana anamın sırtı gibisin' derdi. İslam bu uygulamayı kaldırmış ve kefaret gerektiren ağır bir söz olarak yeniden düzenlemiştir. Evliliği biçimsel bir sözle çözmek yerine sorumluluğun devam ettirilmesi aile hukukunu pekiştirir." },
+      { ref: "73:20", arabic: "إِنَّ رَبَّكَ يَعْلَمُ أَنَّكَ تَقُومُ أَدْنَىٰ مِن ثُلُثَيِ اللَّيْلِ وَنِصْفَهُ وَثُلُثَهُ وَطَائِفَةٌ مِّنَ الَّذِينَ مَعَكَ", transliteration: "İnne rabbeke ya'lemu enneke tekûmu ednâ min thultheyil-leyli ve nisfahu ve thulthahu ve tâifetun minellezîne meake.", tr: "Rabbin gerçekten bilmektedir ki sen ve seninle birlikte olanların bir kısmı gecenin üçte ikisinden azını, yarısını ve üçte birini ibadet ederek geçiriyorsunuz.", en: "Indeed, your Lord knows, [O Muhammad], that you stand [in prayer] almost two thirds of the night or half of it or a third of it, and [so do] a party of those with you.", tafsir: "Teheccüd namazının ve gecenin bir kısmında ibadetin faziletine dair önemli bir ayet. Peygamber ve sahabenin gecelerini ibadetle geçirmesi, gurur ve kibre karşı en güçlü panzehirdir. Alçak gönüllülük, gizli ibadetle beslenir." },
+    ]
+  },
+  {
+    id: "dunya-aldatmacasi",
+    icon: "🍃",
+    title: { tr: "Dünya Hayatının Aldatıcılığı", en: "Deception of Worldly Life" },
+    verses: [
+      { ref: "6:32", arabic: "وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا لَعِبٌ وَلَهْوٌ وَلَلدَّارُ الْآخِرَةُ خَيْرٌ لِّلَّذِينَ يَتَّقُونَ أَفَلَا تَعْقِلُونَ", transliteration: "Ve mel-hayâtud-dunyâ illâ la'ibun ve lehvun, ve leddârul-âhiretu hayrullilledhîne yettekûn, efelâ ta'kilûn.", tr: "Dünya hayatı, oyun ve eğlenceden ibarettir. Ahiret yurdu ise takva sahipleri için çok daha hayırlıdır. Hâlâ akıllanmıyor musunuz?", en: "And the worldly life is not but amusement and diversion; but the home of the Hereafter is best for those who fear Allah, so will you not reason?", tafsir: "Dünyanın 'la'ib' (boş oyun) ve 'lehv' (eğlence) olarak nitelenmesi onun tamamen terk edilmesi gerektiği anlamına gelmez; amaç, kalbi dünyaya bağlamamak ve ahireti asıl hedef olarak tutmaktır." },
+      { ref: "29:64", arabic: "وَمَا هَٰذِهِ الْحَيَاةُ الدُّنْيَا إِلَّا لَهْوٌ وَلَعِبٌ وَإِنَّ الدَّارَ الْآخِرَةَ لَهِيَ الْحَيَوَانُ لَوْ كَانُوا يَعْلَمُونَ", transliteration: "Ve mâ hâdhihil-hayâtud-dunyâ illâ lehvun ve la'ib, ve inneddârel-âhirete lehiyel-hayevân, lev kânû ya'lemûn.", tr: "Bu dünya hayatı yalnızca bir eğlence ve oyundur. Asıl hayat ise ahiret yurdudur; keşke bilselerdi!", en: "And this worldly life is not but amusement and diversion; and indeed, the home of the Hereafter — that is the [true] life, if only they knew.", tafsir: "Ahiretin 'hayevân' (gerçek, canlı, sonsuz yaşam) olarak nitelendirilmesi dikkat çekicidir. Dünyadaki ömür geçici bir deneyim; asıl ve kalıcı yaşam ahirettedir. Bu bilinç, dünya zevklerine karşı sağlıklı bir mesafe oluşturur." },
+      { ref: "47:36", arabic: "إِنَّمَا الْحَيَاةُ الدُّنْيَا لَعِبٌ وَلَهْوٌ وَإِن تُؤْمِنُوا وَتَتَّقُوا يُؤْتِكُمْ أُجُورَكُمْ وَلَا يَسْأَلْكُمْ أَمْوَالَكُمْ", transliteration: "İnnemel-hayâtud-dunyâ la'ibun ve lehvun, ve in tu'minû ve tettekû yu'tikum ucûrakum ve lâ yes'elkum emvâlekum.", tr: "Dünya hayatı yalnızca oyun ve eğlencedir. Eğer iman edip takvalı olursanız Allah size mükafatlarınızı verir ve sizden mallarınızı istemez.", en: "The worldly life is only amusement and diversion. And if you believe and fear Allah, He will give you your rewards and not ask you for your properties.", tafsir: "İman ve takvanın mükafatını engelleyen en büyük engel, dünyanın oyununa kapılmaktır. Allah'ın insanın malına muhtaç olmadığı vurgusu, verilen şeyin Allah için değil kişinin kendi iyiliği için olduğunu hatırlatır." },
+      { ref: "35:5", arabic: "يَا أَيُّهَا النَّاسُ إِنَّ وَعْدَ اللَّهِ حَقٌّ فَلَا تَغُرَّنَّكُمُ الْحَيَاةُ الدُّنْيَا وَلَا يَغُرَّنَّكُم بِاللَّهِ الْغَرُورُ", transliteration: "Yâ eyyuhen-nâsu inne va'dallâhi hakkun felâ tagurrennekumul-hayâtud-dunyâ ve lâ yaghurrannekum billâhil-gharûr.", tr: "Ey insanlar! Allah'ın vaadi gerçektir; sakın dünya hayatı sizi aldatmasın; o süslü aldatıcı (şeytan) da sizi Allah konusunda kandırmasın.", en: "O mankind, indeed the promise of Allah is truth, so let not the worldly life delude you and be not deceived about Allah by the Deceiver.", tafsir: "'Gârur' kelimesi hem 'çok aldatan' hem de şeytanın sıfatıdır. Dünya hayatının cazibesinden başka şeytanın da Allah'ın affı veya müsaadesi konusunda insanı kandırmak için çalıştığına dikkat çekilir." },
+      { ref: "57:20", arabic: "اعْلَمُوا أَنَّمَا الْحَيَاةُ الدُّنْيَا لَعِبٌ وَلَهْوٌ وَزِينَةٌ وَتَفَاخُرٌ بَيْنَكُمْ وَتَكَاثُرٌ فِي الْأَمْوَالِ وَالْأَوْلَادِ", transliteration: "İ'lemû ennemel-hayâtud-dunyâ la'ibun ve lehvun ve zînetun ve tefâhurun beynekum ve tekâthurun fil-emvâli vel-evlâd.", tr: "Şunu bilin ki dünya hayatı oyun, eğlence, süs, aranızda övünme, mal ve evlat çokluğuyla böbürlenmeden ibarettir.", en: "Know that the life of this world is but amusement and diversion and adornment and boasting to one another and competition in increase of wealth and children.", tafsir: "Dünyanın beş yüzü: oyun, eğlence, süs, kıvanç, çoğalma yarışı. Bu tasvir bir kınama değil gerçekçi bir analizdir. İnsanın bu ilgi alanlarının farkında olması ve onlara tutunmak yerine onları değer ölçeği olarak değil araç olarak kullanması gerekir." },
+    ]
+  },
+  {
+    id: "sulh-baris",
+    icon: "🕊️",
+    title: { tr: "Sulh & Barış", en: "Peace & Reconciliation" },
+    verses: [
+      { ref: "2:208", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا ادْخُلُوا فِي السِّلْمِ كَافَّةً وَلَا تَتَّبِعُوا خُطُوَاتِ الشَّيْطَانِ إِنَّهُ لَكُمْ عَدُوٌّ مُّبِينٌ", transliteration: "Yâ eyyuhelledhîne âmenud-hulû fis-silmi kâffeten ve lâ tettabi'û hutuvâtiş-şeytân, innehu lekum aduvvun mubîn.", tr: "Ey iman edenler! Hepiniz bütünüyle barışa (İslam'a) girin ve şeytanın adımlarına uymayın; şüphesiz o sizin için apaçık bir düşmandır.", en: "O you who have believed, enter into peace completely [and perfectly] and do not follow the footsteps of Satan. Indeed, he is to you a clear enemy.", tafsir: "Silm hem 'barış' hem de 'İslam'ın kökünden gelir. Müminlere toptan ve tam anlamıyla barışa girmeleri emredilmektedir. Kısmi bağlılık, şeytanın adım adım saptırmasına kapı açar." },
+      { ref: "4:35", arabic: "وَإِنْ خِفْتُمْ شِقَاقَ بَيْنِهِمَا فَابْعَثُوا حَكَمًا مِّنْ أَهْلِهِ وَحَكَمًا مِّنْ أَهْلِهَا إِن يُرِيدَا إِصْلَاحًا يُوَفِّقِ اللَّهُ بَيْنَهُمَا", transliteration: "Ve in hiftum şikâka beynihimâ fab'asû hakemen min ehlihî ve hakemen min ehlihâ, in yurîdâ ıslâhan yuveffıkıllâhu beynehumâ.", tr: "Eğer aralarının açılmasından korkarsanız erkeğin ailesinden bir hakem, kadının ailesinden bir hakem gönderin. Barıştırmak isterlerse Allah aralarını bulur.", en: "And if you fear dissension between the two, send an arbitrator from his people and an arbitrator from her people. If they both desire reconciliation, Allah will cause it between them.", tafsir: "Aile arabuluculuğunun Kuran'daki temeli. İki tarafın da güvendiği kişilerden oluşan hakemlerin işlevi, ayrılmaya değil önce barıştırmaya çalışmaktır. Niyet barışa yönelikse Allah'ın yardımı da gelir." },
+      { ref: "4:90", arabic: "إِلَّا الَّذِينَ يَصِلُونَ إِلَىٰ قَوْمٍ بَيْنَكُمْ وَبَيْنَهُم مِّيثَاقٌ أَوْ جَاءُوكُمْ حَصِرَتْ صُدُورُهُمْ أَن يُقَاتِلُوكُمْ أَوْ يُقَاتِلُوا قَوْمَهُمْ فَمَا جَعَلَ اللَّهُ لَكُمْ عَلَيْهِمْ سَبِيلًا", transliteration: "İllellezîne yasılûne ilâ kavmin beynekum ve beynahum mîsâkun ev câukum hasırat sudûruhum en yukâtilûkum ev yukâtilû kavmahum, femâ cealallâhu lekum aleyhim sebîlâ.", tr: "Ancak sizinle antlaşmalı bir topluma sığınanlar ya da savaşmaktan yürek dolusu sıkıntı duyarak size gelenler başkadır. Allah onlara karşı size bir yol vermemiştir.", en: "Except for those who take refuge with a people between yourselves and whom is a treaty or those who come to you, their hearts strained at [the prospect of] fighting you or fighting their own people.", tafsir: "Savaşmak istemeyenler ve antlaşmalı gruplara sığınanlar için açık bir savaş yasağı. İslam hukuku, savaşmamak isteyenlere dokunulmamasını emreder; bu, savaş etiğinin temel ilkelerindendir." },
+      { ref: "4:91", arabic: "سَتَجِدُونَ آخَرِينَ يُرِيدُونَ أَن يَأْمَنُوكُمْ وَيَأْمَنُوا قَوْمَهُمْ كُلَّمَا رُدُّوا إِلَى الْفِتْنَةِ أُرْكِسُوا فِيهَا", transliteration: "Setecidûne âharîne yurîdûne en ye'menûkum ve ye'menû kavmahum, kullemâ ruddû ilelfitneti urkisû fîhâ.", tr: "Hem sizden hem de kendi kavminden emin olmak isteyenler bulacaksınız; her ne zaman fitneye çekilseler içine gömülüyorlar.", en: "You will find others who wish to obtain security from you and [to] obtain security from their people. Every time they are returned to [the influence of] disbelief, they fall back into it.", tafsir: "İki yüzlü davranışa ve ikili oynamaya karşı uyarı. Fitneye döndürüldüklerinde hemen teslim olanlar gerçek bir ahde sadakat göstermiyorlar demektir. Bu ayet, güvenilmez ittifakları tanımlamaya yardımcı olur." },
+      { ref: "4:114", arabic: "لَّا خَيْرَ فِي كَثِيرٍ مِّن نَّجْوَاهُمْ إِلَّا مَنْ أَمَرَ بِصَدَقَةٍ أَوْ مَعْرُوفٍ أَوْ إِصْلَاحٍ بَيْنَ النَّاسِ", transliteration: "Lâ hayra fî kathîrin min nîcvâhum illâ men emere bi-sadakatin ev ma'rûfin ev ıslâhin beynen-nâs.", tr: "Onların fısıldaşmalarının çoğunda hayır yoktur; ancak sadaka, iyilik ya da insanlar arasında barış sağlamayı emredenler hariç.", en: "No good is there in much of their private conversation, except for those who enjoin charity or that which is right or conciliation between people.", tafsir: "Gizli konuşmanın üç meşru amacı: sadaka, iyilik emretmek ve insanları barıştırmak. Ayet, söylemin değerini içeriğiyle ölçmeyi öğretir. Faydasız veya zararlı gizli konuşma boş ve tehlikelidir." },
+      { ref: "4:128", arabic: "وَإِنِ امْرَأَةٌ خَافَتْ مِن بَعْلِهَا نُشُوزًا أَوْ إِعْرَاضًا فَلَا جُنَاحَ عَلَيْهِمَا أَن يُصْلِحَا بَيْنَهُمَا صُلْحًا وَالصُّلْحُ خَيْرٌ", transliteration: "Ve inimra'etun hâfet min ba'lihâ nushûzen ev i'râdan felâ cunâha aleyhimâ en yusliha beynehuma sulhâ, ves-sulhu hayr.", tr: "Eğer bir kadın kocasının geçimsizliğinden ya da yüz çevirmesinden endişe ederse, aralarında bir uzlaşma sağlamalarında her ikisine de güçlük yoktur. Uzlaşma daha hayırlıdır.", en: "And if a woman fears from her husband contempt or evasion, there is no sin upon them if they make terms of settlement between them — and settlement is best.", tafsir: "'Es-sulhu hayrun' ifadesi Kuran'ın evrensel bir ilkesi olarak dile getirilir: uzlaşmak en iyisidir. Kadına haklarından bir kısmını gönüllü bırakma seçeneği tanınmış, bu bir baskı olarak değil bir çözüm yolu olarak sunulmuştur." },
+      { ref: "8:1", arabic: "يَسْأَلُونَكَ عَنِ الْأَنفَالِ قُلِ الْأَنفَالُ لِلَّهِ وَالرَّسُولِ فَاتَّقُوا اللَّهَ وَأَصْلِحُوا ذَاتَ بَيْنِكُمْ", transliteration: "Yes'elûneke anil-enfâl, kulil-enfâlu lillâhi ver-rasûl, fettakullâhe ve aslihû dhâte beynikum.", tr: "Sana ganimetler hakkında soruyorlar. De ki: 'Ganimetler Allah'a ve Peygamber'e aittir.' O halde Allah'tan korkun ve aranızı düzeltin.", en: "They ask you, [O Muhammad], about the bounties [of war]. Say, 'The bounties are for Allah and the Messenger.' So fear Allah and amend that which is between you.", tafsir: "Bedir ganimetleri konusundaki anlaşmazlığın hemen ardından 'aranızı düzeltin' emri gelmesi çok anlamlıdır. Maddi çatışmaların ilişkileri bozmasına izin vermemek imanın gereğidir." },
+      { ref: "8:61", arabic: "وَإِن جَنَحُوا لِلسَّلْمِ فَاجْنَحْ لَهَا وَتَوَكَّلْ عَلَى اللَّهِ إِنَّهُ هُوَ السَّمِيعُ الْعَلِيمُ", transliteration: "Ve in cenahû lis-selmi faclah lehâ ve tevekkel alallâh, innehu hues-semîul-alîm.", tr: "Eğer barışa yanaşırlarsa sen de yönel ve Allah'a tevekkül et; şüphesiz O işitendir, bilendir.", en: "And if they incline to peace, then incline to it [also] and rely upon Allah. Indeed, it is He who is the Hearing, the Knowing.", tafsir: "Düşman tarafın barışa yönelmesi halinde Müslümanların da barışa yönelmesi emredilmektedir. Bu ayet İslam'ın savaşı amaç değil son çare olarak gördüğünün en güçlü kanıtlarındandır. Tevekkül, barışın ardından gelebilecek risklere karşı güven kalkanıdır." },
+      { ref: "49:10", arabic: "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ فَأَصْلِحُوا بَيْنَ أَخَوَيْكُمْ وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُرْحَمُونَ", transliteration: "İnnemel-mu'minûne ihvetun fe-aslıhû beyne ehawyekum vettekullâhe la'allekum turhamûn.", tr: "Mü'minler ancak kardeştirler. Öyleyse iki kardeşinizin arasını düzeltin ve Allah'tan korkun ki merhamete kavuşasınız.", en: "The believers are but brothers, so make settlement between your brothers. And fear Allah that you may receive mercy.", tafsir: "İslam kardeşliğinin temel taşlarından biri. 'İhvet' (kardeşlik) soyut bir bağ değil, somut bir sorumluluktur: araya girmek, barıştırmak, anlaşmazlıkları çözmek. Merhameti kazanmanın yolu da buradan geçer." },
+    ]
+  },
+  {
+    id: "istikbar",
+    icon: "🌺",
+    title: { tr: "İstikbar (Büyüklenme)", en: "Arrogance & Haughtiness" },
+    verses: [
+      { ref: "2:34", arabic: "وَإِذْ قُلْنَا لِلْمَلَائِكَةِ اسْجُدُوا لِآدَمَ فَسَجَدُوا إِلَّا إِبْلِيسَ أَبَىٰ وَاسْتَكْبَرَ وَكَانَ مِنَ الْكَافِرِينَ", transliteration: "Ve idh kulnâ lil-melâiketi ucudû li-âdeme fesecedû illâ iblîsa ebâ vestekbera ve kâne minel-kâfirîn.", tr: "Hani meleklere 'Adem'e secde edin' demiştik, hemen secde etmişlerdi; yalnız İblis dayatmış ve büyüklenmişti; kafirlerden olmuştu.", en: "And [mention] when We said to the angels, 'Prostrate before Adam'; so they prostrated, except for Iblees. He refused and was arrogant and became of the disbelievers.", tafsir: "Kibrin Kuran'daki ilk ve en büyük örneği İblis'tir. 'Estekbere' fiili, büyüklenmenin aktif ve bilinçli bir tercih olduğunu gösterir. Kibir başlı başına bir küfür nedeni olabilir; çünkü Allah'ın emrine uymamak O'nu inkara eşdeğerdir." },
+      { ref: "4:172", arabic: "لَن يَسْتَنكِفَ الْمَسِيحُ أَن يَكُونَ عَبْدًا لِّلَّهِ وَلَا الْمَلَائِكَةُ الْمُقَرَّبُونَ وَمَن يَسْتَنكِفْ عَنْ عِبَادَتِهِ وَيَسْتَكْبِرْ فَسَيَحْشُرُهُمْ إِلَيْهِ جَمِيعًا", transliteration: "Len yestenkife el-mesîhu en yekûne abden lillâhi ve lel-melâiketul-mukarrabûn, ve men yestenkif an ibâdetihî ve yestekbir fe-seyahşuruhum ileyhi cemîa.", tr: "Mesih de mukarreb melekler de Allah'a kul olmaktan çekinmez. Kim O'na ibadetten çekinir ve büyüklenirse Allah onların hepsini huzuruna toplayacaktır.", en: "Never would the Messiah disdain to be a servant of Allah, nor would the angels near [to Him]. And whoever disdains His worship and is arrogant — He will gather them to Himself all together.", tafsir: "Hz. İsa'nın ve meleklerin bile kulluktan kaçınmadığı hatırlatılarak kibre karşı en güçlü argüman sunulur. Kibir, nihayetinde Allah'a karşı olunca insanın hiçbir mazeretinin kalmayacağının ilanıdır." },
+      { ref: "7:13", arabic: "قَالَ فَاهْبِطْ مِنْهَا فَمَا يَكُونُ لَكَ أَن تَتَكَبَّرَ فِيهَا فَاخْرُجْ إِنَّكَ مِنَ الصَّاغِرِينَ", transliteration: "Kâle fahbit minhâ femâ yekûnu leke en tetekabbera fîhâ fahruç inneke mines-sâgirîn.", tr: "Buyurdu: 'İn oradan! Orada kibirlenmen sana yakışmaz. Çık dışarıya! Sen aşağılananlardan oldun.'", en: "[ Allah ] said, 'Descend from it, for it is not for you to be arrogant therein. So get out; indeed, you are of the debased.'", tafsir: "Kibrin sonucu alçalmaktır. İblis'in cennet/ilahi huzurdan kovulması, büyüklenmenin kalıcı alçalmayı getirdiğini gösterir. 'Sâgirîn' (aşağılılar) kelimesi; kibrin tam tersine, istem dışı bir alçaltılmaya işaret eder." },
+      { ref: "7:36", arabic: "وَالَّذِينَ كَذَّبُوا بِآيَاتِنَا وَاسْتَكْبَرُوا عَنْهَا أُولَٰئِكَ أَصْحَابُ النَّارِ هُمْ فِيهَا خَالِدُونَ", transliteration: "Vellezîne kezzebû bi-âyâtinâ vestekberû anhâ ulâike ashâbun-nâri hum fîhâ hâlidûn.", tr: "Ayetlerimizi yalanlayanlar ve onlara karşı büyüklenenler — işte onlar cehennemliklerdir; orada ebedi kalacaklar.", en: "But they who deny Our verses and are arrogant toward them — those are the companions of the Fire; they will abide therein eternally.", tafsir: "Ayetleri yalanlamak ve büyüklenmek cehennemin iki temel sebebi olarak bir arada zikredilir. Kibir, hakikati reddeden kişinin zihnini kapatır; bu yüzden en tehlikeli manevi engeldir." },
+      { ref: "16:22", arabic: "إِلَٰهُكُمْ إِلَٰهٌ وَاحِدٌ فَالَّذِينَ لَا يُؤْمِنُونَ بِالْآخِرَةِ قُلُوبُهُم مُّنكِرَةٌ وَهُم مُّسْتَكْبِرُونَ", transliteration: "İlâhukum ilâhun vâhid, fellezîne lâ yu'minûne bil-âhirati kulûbuhum munkiratun ve hum mustekbirûn.", tr: "İlahınız tek bir ilahtır. Ahirete inanmayanların kalpleri inkarcıdır ve onlar büyüklenenlerdir.", en: "Your god is one God. But those who do not believe in the Hereafter — their hearts are disapproving, and they are arrogant.", tafsir: "Tevhide inanmamak ve ahireti inkâr etmek ile kibir arasında sıkı bir bağ kurulur. Ahireti inkâr eden kalpler, hesap vermeyeceğini zannederek büyüklenmeye daha yatkındır." },
+      { ref: "40:35", arabic: "الَّذِينَ يُجَادِلُونَ فِي آيَاتِ اللَّهِ بِغَيْرِ سُلْطَانٍ أَتَاهُمْ كَبُرَ مَقْتًا عِندَ اللَّهِ وَعِندَ الَّذِينَ آمَنُوا", transliteration: "Ellezîne yucâdilûne fî âyâtillâhi bi-gayri sultânin etâhum, kebura makten indallâhi ve indellezîne âmenû.", tr: "Hiçbir delil olmaksızın Allah'ın ayetleri hakkında mücadele edenler; bu Allah katında da iman edenlerin yanında da büyük bir gazaba sebep olur.", en: "Those who dispute concerning the signs of Allah without any authority having come to them — great is hatred [of them] in the sight of Allah and in the sight of those who have believed.", tafsir: "Delilsiz tartışma ve inatlaşma kibirden kaynaklanır. Allah'ın ayetlerini görmezden gelen ya da onlara karşı mesnet olmaksızın tartışan kişi hem Allah'ın hem mü'minlerin gazabını kazanır." },
+      { ref: "40:60", arabic: "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ", transliteration: "Ve kâle rabbukumud'ûnî estecib lekum, innellezîne yestekbirûne an ibâdetî seyed-hulûne cehenneme dâhirîn.", tr: "Rabbiniz şöyle buyurdu: 'Bana dua edin, karşılık vereyim. Bana ibadetten büyüklenenler, alçaltılmış olarak cehenneme girecektir.'", en: "And your Lord says, 'Call upon Me; I will respond to you.' Indeed, those who disdain My worship will enter Hell [rendered] contemptible.", tafsir: "Dua ibadetin özü olarak tanımlanır. Dua etmekten büyüklenmek, Allah'a karşı en uç kibir biçimidir. 'Dâhirîn' (aşağılanmış, küçültülmüş) kelimesi kibrin karşılığının tam tersi sonucu getireceğini vurgular." },
+    ]
+  },
+  {
+    id: "ilim-ustunluk",
+    icon: "📚",
+    title: { tr: "İlim & Üstünlük Dereceleri", en: "Knowledge & Degrees of Excellence" },
+    verses: [
+      { ref: "2:245", arabic: "مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً وَاللَّهُ يَقْبِضُ وَيَبْسُطُ وَإِلَيْهِ تُرْجَعُون", transliteration: "Men dhellezî yukridullâhe kardan hasenen fe-yudâife lahu ad'âfen kesîrah, vallâhu yakbidu ve yabsutu ve ileyhi turce'ûn.", tr: "Allah'a güzel bir borç verecek kim var? Allah onu katkat artırır. Allah daraltır, genişletir ve O'na döndürüleceksiniz.", en: "Who is it that would loan Allah a goodly loan so He may multiply it for him many times over? And it is Allah who withholds and grants abundance, and to Him you will be returned.", tafsir: "İnfak (Allah yolunda harcama), Allah'a borç vermek gibi metaforla ifade edilir. Bu, derin bir tevazu ve güven çağrısıdır: kişi sahip olduğunun gerçek sahibinin Allah olduğunu bilir ve O'na 'verir'. Katkat artırma vaadi, ilmin ve amelin mükafatıdır." },
+      { ref: "4:95", arabic: "لَّا يَسْتَوِي الْقَاعِدُونَ مِنَ الْمُؤْمِنِينَ غَيْرُ أُولِي الضَّرَرِ وَالْمُجَاهِدُونَ فِي سَبِيلِ اللَّهِ بِأَمْوَالِهِمْ وَأَنفُسِهِمْ", transliteration: "Lâ yestevil-kâidûne minel-mu'minîne gayru ulid-darari vel-mucâhidûne fî sebîlillâhi bi-emvâlihim ve enfusihim.", tr: "Özürsüz oturanlarla malları ve canlarıyla Allah yolunda cihat edenler eşit değildir.", en: "Not equal are those believers remaining [at home] — other than the disabled — and the mujahideen, [those who strive and fight] in the cause of Allah with their wealth and their lives.", tafsir: "Cihad (çaba, mücadele) hem malî hem de bedenî bir fedakarlık gerektirir. Mazeretsiz geri duranların derecesi, aktif çaba sarf edenlerle aynı değildir. 'Darûl-itâ' (özürlüler) istisnası İslam'ın merhamet ve adalet dengesini yansıtır." },
+      { ref: "6:165", arabic: "وَهُوَ الَّذِي جَعَلَكُمْ خَلَائِفَ الْأَرْضِ وَرَفَعَ بَعْضَكُمْ فَوْقَ بَعْضٍ دَرَجَاتٍ لِّيَبْلُوَكُمْ فِي مَا آتَاكُمْ", transliteration: "Ve huwellezî cealeküm halâifel-ard ve rafea ba'dakum fevka ba'din derecâtin li-yabluvekum fî mâ âtâkum.", tr: "Sizi yeryüzünün halifeleri yapan, birbiriniz üzerinde dereceler veren ve size verdikleriyle sizi sınamak için böyle yapan O'dur.", en: "And it is He who has made you successors upon the earth and has raised some of you above others in degrees [of rank] that He may try you through what He has given you.", tafsir: "Toplumsal eşitsizlikler ve farklı yetenekler ilahi bir imtihan aracıdır. Verilen her nimet bir sınav; refah, ilim ya da makam sahibi olanlar bu emaneti nasıl kullandıklarından sorumludur." },
+      { ref: "39:9", arabic: "أَمَّنْ هُوَ قَانِتٌ آنَاءَ اللَّيْلِ سَاجِدًا وَقَائِمًا يَحْذَرُ الْآخِرَةَ وَيَرْجُو رَحْمَةَ رَبِّهِ قُلْ هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ", transliteration: "Emmen huve kânitun ânâellleyli sâciden ve kâimen yahzarul-âhirate ve yercû rahmate rabbih, kul hel yestevîlledhîne ya'lemûne velledhîne lâ ya'lemûn.", tr: "Yoksa gecenin saatlerinde secde ederek ve kıyamda durarak ibadet eden, ahiretten çekinen ve Rabbinin rahmetini uman mı (daha iyidir)? De ki: 'Bilenlerle bilmeyenler hiç eşit olur mu?'", en: "Is one who is devoutly obedient during periods of the night, prostrating and standing [in prayer], fearing the Hereafter and hoping for the mercy of his Lord, [like one who does not]? Say, 'Are those who know equal to those who do not know?'", tafsir: "'Bilenlerle bilmeyenler eşit midir?' sorusu Kuran'ın en meşhur ifadelerinden biridir. Buradaki 'bilmek', salt entelektüel bilgiden ibaret değil; Allah korkusuyla, ahiret bilinci ve gece ibadetiyle bütünleşmiş bir bilgidir." },
+      { ref: "58:11", arabic: "يَرْفَعِ اللَّهُ الَّذِينَ آمَنُوا مِنكُمْ وَالَّذِينَ أُوتُوا الْعِلْمَ دَرَجَاتٍ وَاللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌ", transliteration: "Yerfa'illâhullezîne âmenû minkum vellezîne ûtul-ilme derecât, vallâhu bi-mâ ta'melûne habîr.", tr: "Allah içinizden iman edenleri ve kendilerine ilim verilenleri derecelerle yükseltir. Allah yaptıklarınızdan haberdardır.", en: "Allah will raise those who have believed among you and those who were given knowledge, by degrees. And Allah is Acquainted with what you do.", tafsir: "İman ve ilmin bir arada bulunması, derece yüksekliğinin iki temel kaynağıdır. Yalnız ilim değil, imanla birleşen ilim kişiyi yükseltir. 'Habirun' (her şeyden haberdar olan) ifadesi, gizli niyetlerin de gözetildiğini hatırlatır." },
+    ]
+  },
+  {
+    id: "nefs",
+    icon: "🌷",
+    title: { tr: "Nefs Tipleri & Tezkiye", en: "Types of Self & Purification" },
+    verses: [
+      { ref: "12:53", arabic: "وَمَا أُبَرِّئُ نَفْسِي إِنَّ النَّفْسَ لَأَمَّارَةٌ بِالسُّوءِ إِلَّا مَا رَحِمَ رَبِّي إِنَّ رَبِّي غَفُورٌ رَّحِيمٌ", transliteration: "Ve mâ uberriu nefsî innen-nefse le-emmâratun bis-sûi illâ mâ rahime rabbî, inne rabbî gafûrun rahîm.", tr: "Ben kendimi temize çıkarmıyorum; çünkü nefis, Rabbimin merhamet ettiği hariç, kötülüğü çok emredicidir. Şüphesiz Rabbim çok bağışlayan, çok merhamet edendir.", en: "And I do not acquit myself. Indeed, the soul is a persistent enjoiner of evil, except those upon which my Lord has mercy. Indeed, my Lord is Forgiving and Merciful.", tafsir: "Hz. Yusuf'a atfedilen bu söz, nefsin 'emmâre' (kötülüğü sürekli emreden) boyutunu açıklar. Nefsi aşmanın yolu tevazu, öz eleştiri ve ilahi rahmete sığınmaktır. Burada üç nefs tipinin ilki olan nefs-i emmâreye gönderme yapılır." },
+      { ref: "75:2", arabic: "وَلَا أُقْسِمُ بِالنَّفْسِ اللَّوَّامَةِ", transliteration: "Ve lâ uksimu bin-nefsil-levvâmeh.", tr: "Hayır! Kendini kınayan nefse de yemin ederim.", en: "And I swear by the reproaching soul [to the occurrence of the Resurrection].", tafsir: "Nefs-i levvâme (kendini kınayan nefs), vicdan ve pişmanlık sahibi nefstir. Allah'ın bu nefse yemin etmesi onun değerini gösterir. Kıyameti inkâr edenlere karşı insanın kendi vicdanı da bir delil olarak sunulur." },
+      { ref: "89:27", arabic: "يَا أَيَّتُهَا النَّفْسُ الْمُطْمَئِنَّةُ", transliteration: "Yâ eyyetuhân-nefsul-mutma'inneh.", tr: "Ey mutmain olmuş nefis!", en: "O reassured soul,", tafsir: "Nefs-i mutmainne, Allah'a kavuşma özlemiyle huzur ve sükun bulan, Allah'tan razı ve Allah'ın razı olduğu nefstir. Bu, ruhsal yolculuğun en üst mertebesidir. Kur'an'da nefs gelişiminin doruk noktası olarak zikredilir." },
+      { ref: "89:28", arabic: "ارْجِعِي إِلَىٰ رَبِّكِ رَاضِيَةً مَّرْضِيَّةً", transliteration: "Irci'î ilâ rabbiki râdıyeten mardıyyeh.", tr: "Rabbine dön; razı olmuş, razı olunmuş olarak!", en: "Return to your Lord, well-pleased and pleasing [to Him].", tafsir: "Mutmain nefse yönelik ilahi davet: hem kul Rabbinden razı, hem de Rab kulundan razıdır. Bu karşılıklı rıza makamı, tasavvufta 'rıza makamı' olarak bilinir ve kulun en yüce erdeme ulaştığını gösterir." },
+      { ref: "91:7", arabic: "وَنَفْسٍ وَمَا سَوَّاهَا", transliteration: "Ve nefsin ve mâ sevvâhâ.", tr: "Nefse ve onu düzenleyene yemin olsun!", en: "And [by] the soul and He who proportioned it.", tafsir: "Nefsin yaratılışı ilahi bir düzenlemenin eseridir. Allah nefsi hem kötülüğe hem iyiliğe yatkın şekilde yaratmıştır; bu yeteneğin farkında olmak tezkiyenin (arındırmanın) ilk adımıdır." },
+      { ref: "91:8", arabic: "فَأَلْهَمَهَا فُجُورَهَا وَتَقْوَاهَا", transliteration: "Fe-elhemehâ fucûrehâ ve takvâhâ.", tr: "Ona hem günahkarlığını hem de takvâsını ilham etmiştir.", en: "And inspired it [with discernment of] its wickedness and its righteousness.", tafsir: "İlham, nefsin fıtratına yerleştirilmiş bir bilgidir: ne iyi ne de kötüdür henüz; potansiyel olarak her ikisini de barındırır. Bu, insanın seçimini özgür irade ile yapabileceğinin ilahi güvencesidir." },
+      { ref: "91:10", arabic: "وَقَدْ خَابَ مَن دَسَّاهَا", transliteration: "Ve kad hâbe men dessâhâ.", tr: "Onu kötülüğe gömüp örten kimse gerçekten hüsrana uğramıştır.", en: "And he has failed who instills it [with corruption].", tafsir: "'Dessâhâ' fiili nefsi gizlemek, örtmek, bastırmak anlamına gelir. Fıtratı bozarak nefsi kötüye yönlendirmek kişiyi kurtuluştan mahrum bırakır. Bu, tezkiyenin (arındırmanın) ne kadar hayati olduğunun ilahi beyanıdır." },
+    ]
+  },
+  {
+    id: "sabir",
+    icon: "🌿",
+    title: { tr: "Sabır & İstikâmet", en: "Patience & Steadfastness" },
+    verses: [
+      { ref: "2:45", arabic: "وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ وَإِنَّهَا لَكَبِيرَةٌ إِلَّا عَلَى الْخَاشِعِينَ", transliteration: "Vesta'înû bis-sabri ves-salâh, ve innehâ le-kebîratun illâ alel-hâşi'în.", tr: "Sabır ve namazla yardım isteyin; bu gerçekten huşu sahiplerinden başkasına ağır gelir.", en: "And seek help through patience and prayer, and indeed, it is difficult except for the humbly submissive [to Allah].", tafsir: "Sabır ve namaz, biri iç biri dış olmak üzere iki temel manevi destek aracıdır. Huşu (Allah'a tam teslimiyetle derin saygı), bu uygulamaları kolaylaştıran niteliktir. Allah'ın kolaylaştırdığını bilmek sabrı besler." },
+      { ref: "2:153", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ", transliteration: "Yâ eyyuhellezîne âmenûs-te'înû bis-sabri ves-salâh, innallâhe meas-sâbirîn.", tr: "Ey iman edenler! Sabır ve namazla yardım isteyin; şüphesiz Allah sabredenlerle birliktedir.", en: "O you who have believed, seek help through patience and prayer. Indeed, Allah is with the patient.", tafsir: "'Allah sabredenlerle birliktedir' beyanı, ilahi beraber oluşun (meiyyet) sabreden kullar için garantilendiğini müjdeler. Bu, sabrın soyut bir erdem değil Allah'ın yakınlığını kazandıran somut bir eylem olduğunu ortaya koyar." },
+      { ref: "2:155", arabic: "وَلَنَبْلُوَنَّكُم بِشَيْءٍ مِّنَ الْخَوْفِ وَالْجُوعِ وَنَقْصٍ مِّنَ الْأَمْوَالِ وَالْأَنفُسِ وَالثَّمَرَاتِ وَبَشِّرِ الصَّابِرِينَ", transliteration: "Ve le-nebluvennekum bi-şey'in minel-havfi vel-cûi ve naksin minel-emvâli vel-enfusi vet-themerât, ve beşşiris-sâbirîn.", tr: "Sizi biraz korku, açlık, mal, can ve ürünlerden bir eksiklikle deneyeceğiz. Sabredenleri müjdele!", en: "And We will surely test you with something of fear and hunger and a loss of wealth and lives and fruits, but give good tidings to the patient.", tafsir: "İlahi imtihan beş yüzde açıklanır: korku, açlık, mal kaybı, can kaybı, ürün kaybı. Bunların hepsi 'biraz (şey')'den ibarettir; sonsuz bir azap değil, geçici bir sınav. Sonuç sabredenler için müjdedir." },
+      { ref: "2:157", arabic: "أُولَٰئِكَ عَلَيْهِمْ صَلَوَاتٌ مِّن رَّبِّهِمْ وَرَحْمَةٌ وَأُولَٰئِكَ هُمُ الْمُهْتَدُونَ", transliteration: "Ulâike aleyhim salâvâtun min rabbihim ve rahmetun ve ulâike humul-muhtedûn.", tr: "İşte onlara Rablerinden övgüler ve rahmet vardır; kurtuluşa erenler de onlardır.", en: "Those are the ones upon whom are blessings from their Lord and mercy. And it is those who are the [rightly] guided.", tafsir: "Sabredenlerin ödülü üçtür: Rablerinden salât (övgü ve rahmet dileme), rahmet ve hidayet. 'Salât' Allah'tan gelince, kulunu yüceltme, anma ve rahmet anlamına taşır; bu son derece şerefli bir makamdır." },
+      { ref: "3:200", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اصْبِرُوا وَصَابِرُوا وَرَابِطُوا وَاتَّقُوا اللَّهَ لَعَلَّكُمْ تُفْلِحُونَ", transliteration: "Yâ eyyuhellezîne âmenûs-birû ve sâbirû ve râbitû vettekullâhe la'allekum tuflihûn.", tr: "Ey iman edenler! Sabredin, birbirinizi sabra teşvik edin, hazır olun ve Allah'tan korkun ki kurtuluşa eresiniz.", en: "O you who have believed, persevere and endure and remain stationed and fear Allah that you may be successful.", tafsir: "Sabır üç kademede sunulur: 'Isbirû' (sabret), 'sâbirû' (sabrı birbirinde pekiştir), 'râbitû' (hazır ve bağlı kal). Bu, sabrın hem bireysel hem toplumsal hem de stratejik bir boyutu olduğunu gösterir." },
+      { ref: "39:10", arabic: "إِنَّمَا يُوَفَّى الصَّابِرُونَ أَجْرَهُم بِغَيْرِ حِسَابٍ", transliteration: "İnnemâ yuveffes-sâbirûne ecrehum bi-gayri hisâb.", tr: "Sabredenler, mükafatlarını hesapsız olarak eksiksiz alır.", en: "Indeed, the patient will be given their reward without account.", tafsir: "Tüm ameller hesaba tabi tutulur; ancak sabrın mükafatı 'hesapsız' olarak verilir. Bu, sabrın ölçülemez ve sınırsız bir karşılığı olduğunu müjdeler. İbn Abbas bu ayeti sabrın en büyük faziletini anlatan ayet olarak kabul eder." },
+    ]
+  },
+  {
+    id: "tövbe-istigfar",
+    icon: "🌸",
+    title: { tr: "Tövbe & İstiğfar", en: "Repentance & Seeking Forgiveness" },
+    verses: [
+      { ref: "2:199", arabic: "ثُمَّ أَفِيضُوا مِنْ حَيْثُ أَفَاضَ النَّاسُ وَاسْتَغْفِرُوا اللَّهَ إِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", transliteration: "Summe efîdû min haysü efâdan-nâsu vestagfirullâh, innallâhe gafûrun rahîm.", tr: "Sonra insanların aktığı yerden siz de akın edin ve Allah'tan bağışlanma dileyin. Şüphesiz Allah çok bağışlayan, çok merhamet edendir.", en: "Then depart from the place from where [all] the people depart and ask forgiveness of Allah. Indeed, Allah is Forgiving and Merciful.", tafsir: "Hac ibadetinde Arafat'tan dönüş ve istiğfar. Hac birliği temsil eder; kimse diğerlerinin akıp gittiği yerden ayrı kalmaz. İbadet bittikten hemen sonra istiğfar, eksikliklerin tamamlanması ve kulun tevazusunu göstermesi içindir." },
+      { ref: "3:135", arabic: "وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَمَن يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ", transliteration: "Vellezîne idhâ fealû fâhişeten ev zalemû enfusehum zekêrullâhe festagferû li-zunûbihim, ve men yagfirudh-dhunûbe illallâh.", tr: "Onlar, çirkin bir şey yaptıklarında ya da kendilerine zulüm ettiklerinde Allah'ı anarlar ve günahları için bağışlanma dilerler; günahları Allah'tan başka kim bağışlar?", en: "And those who, when they commit an immorality or wrong themselves [by transgression], remember Allah and seek forgiveness for their sins — and who can forgive sins except Allah?", tafsir: "Takva sahiplerinin özelliklerinden biri: günah işledikten sonra Allah'ı hemen anmak ve istiğfar etmek. Günah ile tövbe arasındaki süre ne kadar kısa olursa, hasar o kadar az olur. Günahları yalnızca Allah'ın bağışlaması, O'na yönelmenin zorunluluğunu pekiştirir." },
+      { ref: "3:159", arabic: "فَبِمَا رَحْمَةٍ مِّنَ اللَّهِ لِنتَ لَهُمْ وَلَوْ كُنتَ فَظًّا غَلِيظَ الْقَلْبِ لَانفَضُّوا مِنْ حَوْلِكَ فَاعْفُ عَنْهُمْ وَاسْتَغْفِرْ لَهُمْ", transliteration: "Fe-bimâ rahmetin minallâhi linte lahum, ve lev kunte fazzan galîzal-kalbi lanfaddû min havlik, fa'fu anhum vestagfir lahum.", tr: "Allah'ın rahmeti sayesinde onlara yumuşak davrandın; sert ve katı yürekli olsaydın etrafından dağılırlardı. Öyleyse onları affet ve onlar için bağışlanma dile.", en: "So by mercy from Allah, [O Muhammad], you were lenient with them. And if you had been rude [in speech] and harsh in heart, they would have disbanded from about you. So pardon them and ask forgiveness for them.", tafsir: "Hz. Peygamber'in yumuşaklığı Allah'ın rahmeti olarak nitelendirilir. Liderlik sertlikle değil şefkatle olur. Peygamber'in en yakınları için bile istiğfar etmesi, bağışlamanın ve istiğfarın karşılıklılık gerektiren bir erdem olduğunu ortaya koyar." },
+      { ref: "4:110", arabic: "وَمَن يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَّحِيمًا", transliteration: "Ve men ya'mel sûen ev yzlim nefsahu summe yestagfirillâhe yecidillâhe gafûren rahîmâ.", tr: "Kim kötülük işler ya da kendine zulmederse sonra Allah'tan bağışlanma dilerse, Allah'ı çok bağışlayan ve çok merhamet eden olarak bulur.", en: "And whoever does a wrong or wrongs himself but then seeks forgiveness of Allah will find Allah Forgiving and Merciful.", tafsir: "Tövbenin kapısı herkese açıktır; önce gelen günahın büyüklüğü değil, ardından gelen istiğfarın samimiyeti belirleyicidir. 'Yecidullâhe' (Allah'ı bulur) ifadesi, istiğfarın karşılıksız kalmayacağının ilahi güvencesidir." },
+      { ref: "40:55", arabic: "فَاصْبِرْ إِنَّ وَعْدَ اللَّهِ حَقٌّ وَاسْتَغْفِرْ لِذَنبِكَ وَسَبِّحْ بِحَمْدِ رَبِّكَ بِالْعَشِيِّ وَالْإِبْكَارِ", transliteration: "Fasbir inne va'dallâhi hakkun vestagfir li-dhenbike ve sebbih bi-hamdi rabbike bil-ashıyyî vel-ibkâr.", tr: "Sabret; Allah'ın vaadi gerçektir. Günahın için bağışlanma dile ve sabah-akşam Rabbini hamd ile tesbih et.", en: "So be patient, [O Muhammad]. Indeed, the promise of Allah is truth. And ask forgiveness for your sin and exalt [Allah] with praise of your Lord in the evening and the morning.", tafsir: "Sabrı, istiğfarı ve tesbih-hamdi bir arada tutan bu ayet, Hz. Peygamber'e verilen kapsamlı bir yol haritasıdır. Sabır ve istiğfarın birlikte anılması, yaşamın zorluklarına hem direnç hem de tevazu ile yaklaşılması gerektiğini öğretir." },
+    ]
+  },
+  {
+    id: "kadin-hukuku",
+    icon: "🌷",
+    title: { tr: "Kadın Hakları & Evlilik", en: "Women's Rights & Marriage" },
+    verses: [
+      { ref: "2:187", arabic: "أُحِلَّ لَكُمْ لَيْلَةَ الصِّيَامِ الرَّفَثُ إِلَىٰ نِسَائِكُمْ هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ", transliteration: "Uhille lekum leyletessıyâmir-rafethu ilâ nisâikum, hunne libâsun lekum ve entum libâsun lehunne.", tr: "Oruç gecelerinde eşlerinize yaklaşmak size helal kılındı. Onlar sizin örtünüzdür, siz de onların örtüsüsünüz.", en: "It has been made permissible for you the night preceding fasting to go to your wives [for sexual relations]. They are clothing for you and you are clothing for them.", tafsir: "'Libâs' (elbise/örtü) metaforu evliliğin özünü özetler: karşılıklı koruma, örtme, tamamlama. Erkeğin kadın için de kadının erkek için örtü olması, eşitlik ve karşılıklılık ilkesinin güçlü bir ifadesidir." },
+      { ref: "2:228", arabic: "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ وَلِلرِّجَالِ عَلَيْهِنَّ دَرَجَةٌ وَاللَّهُ عَزِيزٌ حَكِيمٌ", transliteration: "Ve lehunne mislu ellezî aleyhinnne bil-ma'rûf, ve lir-ricâli aleyhinnne dereceh, vallâhu azîzun hakîm.", tr: "Kadınların yükümlülükleri kadar hakları da var, örfe göre. Erkeklerin onlar üzerinde bir derecesi vardır. Allah azizdir, hakimdir.", en: "And due to the wives is similar to what is expected of them, according to what is reasonable. But the men have a degree over them [in responsibility and authority].", tafsir: "Kadının haklarının yükümlülükleriyle eşit olduğu ifadesi, İslam'ın temel hukuk ilkelerinden biridir. Erkeklerin 'bir derece fazlası' genel olarak nafaka ve ailenin idari sorumluluğuyla ilişkilendirilir; üstünlük değil sorumluluktur." },
+      { ref: "4:1", arabic: "يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ وَخَلَقَ مِنْهَا زَوْجَهَا وَبَثَّ مِنْهُمَا رِجَالًا كَثِيرًا وَنِسَاءً", transliteration: "Yâ eyyuhen-nâsut-tekû rabbekumullezî halakaküm min nefsin vâhidetin ve halaka minhâ zevcehâ ve besse minhumâ ricâlen kesîran ve nisâ'â.", tr: "Ey insanlar! Sizi tek bir nefisten yaratan Rabbinizden korkun; ondan eşini yarattı ve ikisinden pek çok erkek ve kadın yayıp üretip çoğalttı.", en: "O mankind, fear your Lord, who created you from one soul and created from it its mate and dispersed from both of them many men and women.", tafsir: "Tüm insanlığın tek bir özden (nefs-i vahide) yaratılması, insanlar arasında köken eşitliğinin temelidir. Kadın ve erkek aynı özden gelir; bu, İslam insan onuru anlayışının en derin ifadesidir." },
+      { ref: "4:19", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَحِلُّ لَكُمْ أَن تَرِثُوا النِّسَاءَ كَرْهًا", transliteration: "Yâ eyyuhelledhîne âmenû lâ yahillu lekum en terisûn-nisâe kerhâ.", tr: "Ey iman edenler! Kadınları zorla miras almanız size helal değildir.", en: "O you who have believed, it is not lawful for you to inherit women by compulsion.", tafsir: "Cahiliye'de kadınlar ölen kocalarının ardından miras olarak sahiplenilirdi. Bu ayet kadını bir nesne değil, özgür bir insan olarak konumlandırarak bu uygulamayı kesin biçimde yasaklar." },
+      { ref: "4:34", arabic: "الرِّجَالُ قَوَّامُونَ عَلَى النِّسَاءِ بِمَا فَضَّلَ اللَّهُ بَعْضَهُمْ عَلَىٰ بَعْضٍ وَبِمَا أَنفَقُوا مِنْ أَمْوَالِهِمْ", transliteration: "Er-ricâlu kâvvâmûne alen-nisâi bi-mâ faddelallâhu ba'dahum alâ ba'din ve bi-mâ enfekû min emvâlihim.", tr: "Erkekler, Allah'ın bir kısmını diğerine üstün kılması ve mallarından harcamaları sebebiyle kadınlar üzerinde yönetici/koruyucudurlar.", en: "Men are in charge of women by [right of] what Allah has given one over the other and what they spend [for maintenance] from their wealth.", tafsir: "'Kavvâmûn' kelimesi 'bakım ve koruma sorumluluğunu üstlenen' anlamına gelir; mutlak bir egemenlik değil, sorumlu velayettir. Üstünlük biyolojik değil, nafaka ve sorumluluk yükümlülüğüne dayalıdır." },
+      { ref: "4:129", arabic: "وَلَن تَسْتَطِيعُوا أَن تَعْدِلُوا بَيْنَ النِّسَاءِ وَلَوْ حَرَصْتُمْ فَلَا تَمِيلُوا كُلَّ الْمَيْلِ فَتَذَرُوهَا كَالْمُعَلَّقَةِ", transliteration: "Ve len testati'û en ta'dilû beynen-nisâi ve lev harastum felâ temîlû kullel-meyli fefezerûhâ kel-muallakah.", tr: "Ne kadar isteseniz de kadınlar arasında tam anlamıyla adaleti sağlayamazsınız; tamamen birine meyletmeyin ki diğerini havada bırakılmış gibi bırakmayasınız.", en: "And you will never be able to be equal [in feeling] between wives, even if you should strive [to do so]. So do not incline completely [toward one] and leave another hanging.", tafsir: "Çok eşlilikte duygusal eşitliğin imkansız olduğunu Allah bizzat bildiriyor; bu, uygulamayı fiilen kısıtlayan güçlü bir normatif ifadedir. Kadını 'asılı' bırakmak büyük bir zulümdür." },
+      { ref: "33:59", arabic: "يَا أَيُّهَا النَّبِيُّ قُل لِّأَزْوَاجِكَ وَبَنَاتِكَ وَنِسَاءِ الْمُؤْمِنِينَ يُدْنِينَ عَلَيْهِنَّ مِن جَلَابِيبِهِنَّ ذَٰلِكَ أَدْنَىٰ أَن يُعْرَفْنَ فَلَا يُؤْذَيْنَ", transliteration: "Yâ eyyuhen-nebiyyu kul li-ezvâcike ve benâtike ve nisâil-mu'minîne yudnîne aleyhinnne min celâbîbihinn, dhâlike ednâ en yu'rafne felâ yu'zheyn.", tr: "Ey Peygamber! Eşlerine, kızlarına ve mü'minlerin kadınlarına örtülerini üstlerine yaklaştırmalarını söyle; tanınıp eziyete uğramamaları için bu en uygun olandır.", en: "O Prophet, tell your wives and your daughters and the women of the believers to bring down over themselves [part] of their outer garments. That is more suitable that they will be known and not be abused.", tafsir: "Cilbâb (dış örtü), sosyal bir kimlik ve koruma işlevi üstlenir. Örtünme burada kişisel bir tercih değil toplumsal güvenlik ve onurun korunmasıyla ilişkilendirilir. 'Tanınma' korunan ve saygın bir statüye kavuşma anlamındadır." },
+    ]
+  },
+  {
+    id: "dürüstlük",
+    icon: "✨",
+    title: { tr: "Dürüstlük & Ahdine Vefa", en: "Honesty & Keeping Promises" },
+    verses: [
+      { ref: "33:70", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَقُولُوا قَوْلًا سَدِيدًا", transliteration: "Yâ eyyuhellezîne âmenûttekullâhe ve kûlû kavlen sedîdâ.", tr: "Ey iman edenler! Allah'tan korkun ve doğru söz söyleyin.", en: "O you who have believed, fear Allah and speak words of appropriate justice.", tafsir: "'Kavl-i sedid' hem doğru hem hedefine isabet eden sözdür. İmanın dil etiği: söylemek, söylediğini yapmak ve söyleneceklerden sorumlu olmak. Takva ile doğru sözü yan yana koymak, imanın hem kalp hem dil boyutuna işaret eder." },
+      { ref: "33:71", arabic: "يُصْلِحْ لَكُمْ أَعْمَالَكُمْ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَمَن يُطِعِ اللَّهَ وَرَسُولَهُ فَقَدْ فَازَ فَوْزًا عَظِيمًا", transliteration: "Yuslih lekum a'mâlekum ve yagfir lekum zunûbekum, ve men yutıillâhe ve rasûlehu fekad fâze fevzen azîmâ.", tr: "Allah amellerinizi düzeltir ve günahlarınızı bağışlar; Allah'a ve Peygamber'e itaat eden büyük bir kurtuluşa ermiştir.", en: "He will [then] amend for you your deeds and forgive you your sins. And whoever obeys Allah and His Messenger has certainly attained a great attainment.", tafsir: "Doğru sözün meyvesi: amellerin ıslahı, günahların affı ve büyük kurtuluş. Dil düzelince davranış düzelir; bu, İslam ahlak anlayışının 'söylem-eylem bütünlüğü' ilkesidir." },
+      { ref: "16:91", arabic: "وَأَوْفُوا بِعَهْدِ اللَّهِ إِذَا عَاهَدتُّمْ وَلَا تَنقُضُوا الْأَيْمَانَ بَعْدَ تَوْكِيدِهَا وَقَدْ جَعَلْتُمُ اللَّهَ عَلَيْكُمْ كَفِيلًا", transliteration: "Ve evfû bi-ahdillâhi idhâ âhadtum velâ tenkudûl-eymâne ba'de tevkîdihâ ve kad ce'altumullâhe aleykum kafîlâ.", tr: "Allah'a verdiğiniz sözü yerine getirin; Allah'ı kefil tutarak pekiştirdiğiniz yeminlerinizi bozmayın.", en: "And fulfill the covenant of Allah when you have taken it, [O believers], and do not break oaths after their confirmation while you have made Allah, over you, a witness.", tafsir: "Söz verirken Allah'ı kefil tutmak, sözün kutsallığını ve bağlayıcılığını pekiştirir. Yemin bozmak yalnızca karşı tarafa ihanet değil Allah'a karşı da bir ihlaldir." },
+      { ref: "16:92", arabic: "وَلَا تَكُونُوا كَالَّتِي نَقَضَتْ غَزْلَهَا مِن بَعْدِ قُوَّةٍ أَنكَاثًا تَتَّخِذُونَ أَيْمَانَكُمْ دَخَلًا بَيْنَكُمْ", transliteration: "Ve lâ tekûnû kelletî nekadat gazlehâ min ba'di kuvvetin enkâthen, tettehizûne eymânekum dahalen beynekum.", tr: "Güçlü büküp sonra söktüren kadın gibi olmayın; aranızda aldatma aracı olarak yeminler kullanmayın.", en: "And do not be like she who unraveled her spun thread after it was strong [by] taking your oaths as [means of] deceit between you.", tafsir: "Yeminlerin çıkar amaçlı kullanılmasına karşı çarpıcı bir metafor: emek verip ördükten sonra söken kadın. Sözden cayma yalnızca güven kaybına değil toplumsal çözülmeye yol açar." },
+      { ref: "5:89", arabic: "لَا يُؤَاخِذُكُمُ اللَّهُ بِاللَّغْوِ فِي أَيْمَانِكُمْ وَلَٰكِن يُؤَاخِذُكُم بِمَا عَقَّدتُّمُ الْأَيْمَانَ فَكَفَّارَتُهُ إِطْعَامُ عَشَرَةِ مَسَاكِينَ", transliteration: "Lâ yu'âhizukumullâhu bil-lagvi fî eymânikum ve lâkin yu'âhizukum bi-mâ akkadtumul-eymân, fe-keffâretuhu it'âmu aşereti mesâkîn.", tr: "Allah sizi kasıtsız yeminlerinizden dolayı sorumlu tutmaz; fakat kasıtlı yaptığınız yeminlerden sorumlu tutar; kefareti on yoksulu doyurmaktır.", en: "Allah will not impose blame upon you for what is meaningless in your oaths, but He will impose blame upon you for [breaking] what you intended of oaths. So its expiation is the feeding of ten needy people.", tafsir: "Yemin kefaret hükmü pratik ve merhametlidir. Allah kasıtsız lafeğy (boşverme) sözleri için hesap sormaz; yalnızca gerçekten kasıtlı ve bağlayıcı yeminler hesaba katılır. Kefarette sosyal yardım boyutu (yoksul doyurmak) dikkat çekicidir." },
+    ]
+  },
+  {
+    id: "iftira-giybet",
+    icon: "🌱",
+    title: { tr: "İftira, Gıybet & Hakaret", en: "Slander, Backbiting & Defamation" },
+    verses: [
+      { ref: "49:11", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا لَا يَسْخَرْ قَوْمٌ مِّن قَوْمٍ عَسَىٰ أَن يَكُونُوا خَيْرًا مِّنْهُمْ وَلَا نِسَاءٌ مِّن نِّسَاءٍ عَسَىٰ أَن يَكُنَّ خَيْرًا مِّنْهُنَّ وَلَا تَلْمِزُوا أَنفُسَكُمْ وَلَا تَنَابَزُوا بِالْأَلْقَابِ", transliteration: "Yâ eyyuhellezîne âmenû lâ yaskhar kavmun min kavmin asâ en yekûnû hayran minhum ve lâ nisâun min nisâin asâ en yekunne hayran minhunne, velâ telmizû enfusekum velâ tenâbezû bil-elkâb.", tr: "Ey iman edenler! Bir topluluk diğerini alaya almasın; belki onlar daha iyidir. Kadınlar da birbirini alaya almasın; belki onlar daha iyidir. Birbirinizi ayıplamayın ve kötü lakaplarla çağırmayın.", en: "O you who have believed, let not a people ridicule [another] people; perhaps they may be better than them; nor let women ridicule [other] women; perhaps they may be better than them. And do not insult one another and do not call each other by [offensive] nicknames.", tafsir: "Toplumsal saygı ve onurun korunmasına dair kapsamlı bir direktif. 'Belki onlar daha iyidir' ifadesi büyük bir alçakgönüllülük dersidir; hakaret, bizden daha değerli birine yönelmiş olabilir. Lakapla aşağılama da bu yasağın kapsamındadır." },
+      { ref: "104:1", arabic: "وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ", transliteration: "Veylun li-kulli humezetin lumezetin.", tr: "Arkasından çekiştiren, yüzüne vurarak aşağılayan her kişiye yazıklar olsun!", en: "Woe to every scorner and mocker.", tafsir: "'Humeze' yüze karşı aşağılayan; 'lumeze' arkadan çekiştiren anlamına gelir. Humeze suresinin açılış ayeti, iki tür küçümseyici davranışı bir arada kınayarak şiddetli bir uyarı verir. Her ikisi de toplumsal güveni zedeler." },
+      { ref: "24:11", arabic: "إِنَّ الَّذِينَ جَاءُوا بِالْإِفْكِ عُصْبَةٌ مِّنكُمْ لَا تَحْسَبُوه شَرًّا لَّكُم بَلْ هُوَ خَيْرٌ لَّكُمْ لِكُلِّ امْرِئٍ مِّنْهُم مَّا اكْتَسَبَ مِنَ الْإِثْمِ", transliteration: "Innellezîne câu bil-ifki usbetun minkum, lâ tahsebûhu şerren lekum bel huve hayrun lekum, li-kulli mri'in minhum mektesebe minel-ism.", tr: "İftira haberi getirenler içinizden bir topluluktur. Bunu kendiniz için kötü saymayın; tersine o sizin için hayırlıdır. Onlardan her biri işlediği günahın payını taşır.", en: "Indeed, those who came with falsehood are a group among you. Do not think it bad for you; rather it is good for you. For every person among them is what [punishment] he has earned from the sin.", tafsir: "Hz. Aişe'ye yönelik iftira (hadisetu'l-ifk) bağlamında inen bu ayet; iftiraya uğrayanları teselli eder ve iftira atanların her birinin paylarına düşen günahı taşıdığını bildirir. İftira hem dünyevi hem uhrevi sonuçları olan ağır bir suçtur." },
+      { ref: "24:23", arabic: "إِنَّ الَّذِينَ يَرْمُونَ الْمُحْصَنَاتِ الْغَافِلَاتِ الْمُؤْمِنَاتِ لُعِنُوا فِي الدُّنْيَا وَالْآخِرَةِ وَلَهُمْ عَذَابٌ عَظِيمٌ", transliteration: "Innellezîne yermûnel-muhsanâtil-gâfilâtil-mu'minâti lu'inû fid-dunyâ vel-âhireti ve lehum azâbun azîm.", tr: "İffetli, habersiz mü'min kadınlara iftira atanlar dünya ve ahirette lanetlenmiş; onlar için büyük bir azap vardır.", en: "Indeed, those who [falsely] accuse chaste, unaware and believing women are cursed in this world and the Hereafter, and they will have a great punishment.", tafsir: "Kazifin (iffet iftirasının) en ağır sonucu burada bildirilir: hem dünya hem ahirette lanet ve büyük azap. Üç niteliği olan kadınlara atılan iftira: iffetli (muhsane), habersiz (gâfile), mü'mine. Bu üç özellik, suçun vahametini artırır." },
+      { ref: "49:12", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا اجْتَنِبُوا كَثِيرًا مِّنَ الظَّنِّ إِنَّ بَعْضَ الظَّنِّ إِثْمٌ وَلَا تَجَسَّسُوا وَلَا يَغْتَب بَّعْضُكُم بَعْضًا أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا فَكَرِهْتُمُوه", transliteration: "Yâ eyyuhellezîne âmenûc-tenibû kesîran mines-zanni inne ba'des-zanni ismun velâ tecessesû velâ yaghtab ba'dukum ba'dâ, eyuhibbu ehadukum en ye'kule lahme ahîhi meyten fekerihtumûh.", tr: "Ey iman edenler! Zannın çoğundan kaçının; zira bazı zan günahtır. Tecessüs etmeyin ve birbirinizin gıybetini yapmayın. Herhangi biriniz ölü kardeşinin etini yemekten hoşlanır mı? Bundan tiksindiniz!", en: "O you who have believed, avoid much [negative] assumption. Indeed, some assumption is sin. And do not spy or backbite each other. Would one of you like to eat the flesh of his brother when dead? You would detest it.", tafsir: "Gıybeti ölü kardeşin etini yemek olarak nitelendirmek son derece çarpıcı bir metafordur. Üç yasak bir arada: sû-i zan, tecessüs (gizlice araştırma), gıybet. Bunların hepsi toplumsal güveni aşındıran davranışlardır." },
+    ]
+  },
+  {
+    id: "af-bagislamak",
+    icon: "🌼",
+    title: { tr: "Af & Bağışlamak", en: "Forgiveness & Pardon" },
+    verses: [
+      { ref: "2:109", arabic: "وَدَّ كَثِيرٌ مِّنْ أَهْلِ الْكِتَابِ لَوْ يَرُدُّونَكُم مِّن بَعْدِ إِيمَانِكُمْ كُفَّارًا حَسَدًا مِّنْ عِندِ أَنفُسِهِمْ فَاعْفُوا وَاصْفَحُوا حَتَّىٰ يَأْتِيَ اللَّهُ بِأَمْرِهِ", transliteration: "Vedde kesîrun min ehlil-kitâbi lev yeruddûnekum min ba'di îmânikum kuffâran, haseden min indi enfusihim, fa'fû vasfahû hattâ ye'tiyallâhu bi-emrih.", tr: "Ehl-i kitabın çoğu, nefislerindeki kıskançlıktan ötürü sizi iman ettikten sonra kâfir döndürmek ister. Af edin, hoşgörün; ta ki Allah emrini getirinceye kadar.", en: "Many of the People of the Scripture wish they could turn you back to disbelief after you have believed, out of envy from themselves [even] after the truth has become clear to them. So pardon and overlook until Allah delivers His command.", tafsir: "Kıskançlık kaynaklı düşmanlığa rağmen af ve hoşgörü emrediliyor. 'Fa'fu vasfahû' ifadesi iki kademeli bir affı anlatır: 'afv' suçu ortadan kaldırmak, 'safh' ise içteki kırgınlığı silmek. Gerçek af ikisini birlikte içerir." },
+      { ref: "3:133", arabic: "وَسَارِعُوا إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا السَّمَاوَاتُ وَالْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ", transliteration: "Ve sâri'û ilâ maghfiretin min rabbikum ve cenneting arduhes-semâvâtu vel-ard, u'iddet lil-muttakîn.", tr: "Rabbinizden bir bağışlanmaya ve genişliği gökler ve yer kadar olan cennete koşuşturun; o takva sahipleri için hazırlanmıştır.", en: "And hasten to forgiveness from your Lord and a garden as wide as the heavens and earth, prepared for the righteous.", tafsir: "Takva sahiplerine hazırlanan cennetin genişliği gök ve yer kadar olarak tasvir edilir. 'Sâri'û' (koşun) ifadesi, bağışlanmayı ve cenneti aktif olarak aramak gerektiğini vurgular; pasif bir beklenti değil eylemli bir yöneliştir." },
+      { ref: "3:134", arabic: "الَّذِينَ يُنفِقُونَ فِي السَّرَّاءِ وَالضَّرَّاءِ وَالْكَاظِمِينَ الْغَيْظَ وَالْعَافِينَ عَنِ النَّاسِ وَاللَّهُ يُحِبُّ الْمُحْسِنِينَ", transliteration: "Ellezîne yunfikûne fis-serrâi vad-darrâi vel-kâzimînel-gayza vel-âfîne anin-nâs, vallâhu yuhibbul-muhsinîn.", tr: "Onlar bollukta ve darlıkta infak edenler, öfkelerini yutanlar ve insanları bağışlayanlardır; Allah güzel davrananları sever.", en: "Who spend [in the cause of Allah] during ease and hardship and who restrain their anger and who pardon the people — and Allah loves the doers of good.", tafsir: "Cennet ehlinin üç temel özelliği: her koşulda infak, öfkeyi yutmak, insanları affetmek. 'Kâzımîn' (yutanlar) öfkeyi bastırmak değil, ona egemen olmak demektir. Allah'ın 'muhsinleri sevmesi', bu erdemlerin en yüce karşılığıdır." },
+      { ref: "24:22", arabic: "وَلَا يَأْتَلِ أُولُو الْفَضْلِ مِنكُمْ وَالسَّعَةِ أَن يُؤْتُوا أُولِي الْقُرْبَىٰ وَالْمَسَاكِينَ وَالْمُهَاجِرِينَ فِي سَبِيلِ اللَّهِ وَلْيَعْفُوا وَلْيَصْفَحُوا أَلَا تُحِبُّونَ أَن يَغْفِرَ اللَّهُ لَكُمْ", transliteration: "Ve lâ ye'telî ulul-fadli minkum ves-sea'ti en yu'tû ulil-kurbâ vel-mesâkîne vel-muhâcirîne fî sebîlillâh, vel-ya'fû vel-yasfahu, elâ tuhibbûne en yagfirallâhu lekum.", tr: "İçinizden fazilet ve servet sahipleri akrabaya, yoksullara ve Allah yolunda hicret edenlere vermemeye yemin etmesin; affetsinler, hoşgörsünler. Allah'ın sizi bağışlamasını sevmez misiniz?", en: "And let not those of virtue among you and wealth swear not to give [aid] to their relatives and the needy and the emigrants for the cause of Allah, and let them pardon and overlook. Would you not like that Allah should forgive you?", tafsir: "Hz. Ebubekir'in iftira olayında Hz. Aişe'nin akrabası Mistah'a yardımı kesmesine karşı inen bu ayet, affın evrensel bir ilkesini ortaya koyar: Allah'ın bizi affetmesini istiyorsak, insanları affetmeliyiz." },
+      { ref: "42:40", arabic: "وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِّثْلُهَا فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ إِنَّهُ لَا يُحِبُّ الظَّالِمِينَ", transliteration: "Ve cezâu seyyiatin seyyietun misluhâ, femen afâ ve aslaha fe-ecruhu alallâh, innehu lâ yuhibbuz-zâlimîn.", tr: "Kötülüğün karşılığı misli bir kötülüktür; ama kim affeder ve ıslah ederse, onun mükafatı Allah'a aittir. Şüphesiz O zalimleri sevmez.", en: "And the retribution for an evil act is an evil one like it, but whoever pardons and makes reconciliation — his reward is [due] from Allah. Indeed, He does not like wrongdoers.", tafsir: "İki seçenek: kısas (eşit misilleme — haktır) veya af ve ıslah (üstündür). Affın mükafatı doğrudan Allah'a havale edilir; bu, en büyük güvencedir. Kısas hakkını kullanmak da meşru, ama affetmek daha faziletlidir." },
+      { ref: "64:14", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا إِنَّ مِنْ أَزْوَاجِكُمْ وَأَوْلَادِكُمْ عَدُوًّا لَّكُمْ فَاحْذَرُوهُمْ وَإِن تَعْفُوا وَتَصْفَحُوا وَتَغْفِرُوا فَإِنَّ اللَّهَ غَفُورٌ رَّحِيمٌ", transliteration: "Yâ eyyuhellezîne âmenû inne min ezvâcikum ve evlâdikum aduvven lekum fahzarûhum, ve in ta'fû ve tasfehû ve tagfirû fe-innallâhe gafûrun rahîm.", tr: "Ey iman edenler! Eşlerinizden ve çocuklarınızdan bazıları size düşman olabilir; onlardan sakının. Ama affeder, geçer ve bağışlarsanız, şüphesiz Allah çok bağışlayan, çok merhamet edendir.", en: "O you who have believed, indeed, among your wives and your children are enemies to you, so beware of them. But if you pardon and overlook and forgive — then indeed, Allah is Forgiving and Merciful.", tafsir: "Aile içinde bile olumsuz etkilerin olabileceği gerçekçilikle kabul edilir. Ancak çözüm önerisi olarak af, geçme (safh) ve bağışlama (mağfiret) bir arada sunulur. Üç kademeli bu af anlayışı Allah'ın sıfatlarına yapılan atıfla taçlandırılır." },
+    ]
+  },
+  {
+    id: "kul-hakki",
+    icon: "⚖️",
+    title: { tr: "Kul Hakkı & Misliyle Karşılık", en: "Rights of Others & Proportional Response" },
+    verses: [
+      { ref: "2:194", arabic: "الشَّهْرُ الْحَرَامُ بِالشَّهْرِ الْحَرَامِ وَالْحُرُمَاتُ قِصَاصٌ فَمَنِ اعْتَدَىٰ عَلَيْكُمْ فَاعْتَدُوا عَلَيْهِ بِمِثْلِ مَا اعْتَدَىٰ عَلَيْكُمْ", transliteration: "Eş-şehrul-harâmu biş-şehril-harâmi vel-hurumâtu kısâs, femenita'dâ aleykum fa'tedû aleyhi bi-misli mâ'tedâ aleykum.", tr: "Haram aya haram ayla, dokunulmazlıklara kısasla karşılık verilir; size saldırana, size saldırdığı kadar saldırın.", en: "The sacred month is for the sacred month, and for [all] violations is legal retribution. So whoever has assaulted you, then assault him in the same way that he has assaulted you.", tafsir: "Kısas ilkesi: saldırıya yalnızca misliyle karşılık vermek caizdir; aşmak haramdır. Bu, misillemelerin sınırlanması ve adaletsiz şiddet sarmalının önlenmesi için belirlenmiş bir hukuki çerçevedir." },
+      { ref: "16:126", arabic: "وَإِنْ عَاقَبْتُمْ فَعَاقِبُوا بِمِثْلِ مَا عُوقِبْتُم بِهِ وَلَئِن صَبَرْتُمْ لَهُوَ خَيْرٌ لِّلصَّابِرِينَ", transliteration: "Ve in âkabtum fe'âkibû bi-misli mâ ûkibtum bih, ve le-in sabartum le-huve hayrullissâbirîn.", tr: "Eğer ceza verecekseniz size yapılanın misliyle ceza verin; ama sabrederseniz bu, sabredenler için daha hayırlıdır.", en: "And if you punish [an enemy, O believers], punish with an equivalent of that with which you were harmed. But if you are patient — it is better for those who are patient.", tafsir: "Adalet (misliyle ceza) ile fazilet (sabır) arasında seçim özgürlüğü. Her ikisi de meşrudur; ancak sabır daha faziletlidir. Bu ayet, özellikle Hz. Peygamber'in Uhud şehitlerine duyduğu acı bağlamında inmiştir." },
+      { ref: "22:60", arabic: "ذَٰلِكَ وَمَنْ عَاقَبَ بِمِثْلِ مَا عُوقِبَ بِهِ ثُمَّ بُغِيَ عَلَيْهِ لَيَنصُرَنَّهُ اللَّهُ إِنَّ اللَّهَ لَعَفُوٌّ غَفُورٌ", transliteration: "Dhâlike ve men âkabe bi-misli mâ ûkibe bih summe bugiye aleyhi le-yansurannahullâh, innallâhe le-afuvvun gafûr.", tr: "Bu böyle; kim misliyle karşılık verdikten sonra yine saldırıya uğrarsa Allah ona mutlaka yardım eder. Şüphesiz Allah çok affeden, çok bağışlayandır.", en: "That [is so]. And whoever responds [to injustice] with the equivalent of that with which he was harmed and then is tyrannized — Allah will surely aid him. Indeed, Allah is Pardoning and Forgiving.", tafsir: "Hakkı kadar alan ve yine zulme uğrayana Allah'ın yardım edeceği müjdesi, ilahi adaletin işleyeceğinin güvencesidir. Allah'ın 'afûv' ve 'gafûr' sıfatlarıyla bitmesi, insanın da af yolunu tercih etmesine teşvik içerir." },
+    ]
+  },
+  {
+    id: "zina-fuhs",
+    icon: "🚫",
+    title: { tr: "Zina & Fuhşiyat", en: "Fornication & Immorality" },
+    verses: [
+      { ref: "4:15", arabic: "وَاللَّاتِي يَأْتِينَ الْفَاحِشَةَ مِن نِّسَائِكُمْ فَاسْتَشْهِدُوا عَلَيْهِنَّ أَرْبَعَةً مِّنكُمْ فَإِن شَهِدُوا فَأَمْسِكُوهُنَّ فِي الْبُيُوتِ حَتَّىٰ يَتَوَفَّاهُنَّ الْمَوْتُ أَوْ يَجْعَلَ اللَّهُ لَهُنَّ سَبِيلًا", transliteration: "Vellâtî ye'tînel-fâhişeta min nisâikum fasteshhidû aleyhinnne erba'aten minkum, fe-in şehidû femsikühnne fil-buyûti hattâ yeteveffâhunnel-mevtu ev yec'alallâhu lehunne sebîlâ.", tr: "Kadınlarınızdan fuhuş yapanları dört şahit getirerek ispat edin; şayet şahitlik yaparlarsa, Allah onlara bir yol açana ya da ölüm gelinceye kadar evlerde tutun.", en: "Those who commit unlawful sexual intercourse of your women — bring against them four [witnesses] from among you. And if they testify, confine the guilty women to houses until death takes them or Allah ordains for them [another] way.", tafsir: "Bu hüküm, Nur suresinin 2. ayetiyle neshedilmiştir. 'Allah onlara bir yol açar' ifadesi, zina cezasının nihai şeklinin sonradan bildirilecek olduğuna işaret eder. Dört şahit şartı, ispatı son derece güçleştirerek mahremiyet ve iffet korumasını esas kılar." },
+      { ref: "17:32", arabic: "وَلَا تَقْرَبُوا الزِّنَىٰ إِنَّهُ كَانَ فَاحِشَةً وَسَاءَ سَبِيلًا", transliteration: "Ve lâ takrabuz-zinâ innehu kâne fâhışeten ve sâe sebîlâ.", tr: "Zinaya yaklaşmayın; çünkü o, bir edepsizliktir ve ne kötü bir yoldur.", en: "And do not approach unlawful sexual intercourse. Indeed, it is ever an immorality and is evil as a way.", tafsir: "'Yapmayın' değil 'yaklaşmayın' emri, zinaya götüren tüm yolları ve ön adımları da kapsar. Bu, İslam'ın önleyici (sedd-i zerayi) ilkesinin en güzel örneklerinden biridir. Yalnızca suçun kendisi değil, suça götüren ortam ve davranışlar da yasaklanır." },
+      { ref: "25:68", arabic: "وَالَّذِينَ لَا يَدْعُونَ مَعَ اللَّهِ إِلَٰهًا آخَرَ وَلَا يَقْتُلُونَ النَّفْسَ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ وَلَا يَزْنُونَ وَمَن يَفْعَلْ ذَٰلِكَ يَلْقَ أَثَامًا", transliteration: "Vellezîne lâ yed'ûne meallâhi ilâhen âhara ve lâ yaktulûnen-nefselletî harramallâhu illâ bil-hakki ve lâ yeznûn, ve men yef'al dhâlike yelka esâmâ.", tr: "Onlar Allah ile beraber başka bir ilaha tapmazlar, Allah'ın haram kıldığı cana haksız yere kıymazlar ve zina etmezler. Bunları yapan suçun cezasını bulur.", en: "And those who do not invoke with Allah another deity or kill the soul which Allah has forbidden [to be killed], except by right, and do not commit unlawful sexual intercourse. And whoever should do that will meet a penalty.", tafsir: "Üç büyük günah bir arada zikredilir: şirk, haksız adam öldürme ve zina. Bunların bu sırayla anılması, zinanın toplumsal tahribat açısından ne kadar ağır görüldüğünü ortaya koyar. 'Esam' kelimesi hem ceza hem suç anlamına gelir." },
+      { ref: "25:69", arabic: "يُضَاعَفْ لَهُ الْعَذَابُ يَوْمَ الْقِيَامَةِ وَيَخْلُدْ فِيهِ مُهَانًا", transliteration: "Yudâaf lehul-adhâbu yevmel-kıyâmeti ve yahlud fîhi muhânâ.", tr: "Kıyamet gününde azabı katlanır ve orada aşağılanmış olarak ebedi kalır.", en: "The punishment for him will be multiplied on the Day of Resurrection, and he will abide therein humiliated.", tafsir: "Büyük günahların ahiretteki karşılığı katkat artırılmış azaptır. 'Muhânâ' (aşağılanmış) ifadesi dünyada böbürenler için çarpıcı bir son resmidir. Ancak bir sonraki ayet (25:70) tövbe kapısını açık bırakır." },
+    ]
+  },
+  {
+    id: "gasb-haksizlik",
+    icon: "⚠️",
+    title: { tr: "Söz & Fiil Çelişkisi / Kötü Söz", en: "Speech-Action Contradiction / Evil Speech" },
+    verses: [
+      { ref: "4:148", arabic: "لَّا يُحِبُّ اللَّهُ الْجَهْرَ بِالسُّوءِ مِنَ الْقَوْلِ إِلَّا مَن ظُلِمَ وَكَانَ اللَّهُ سَمِيعًا عَلِيمًا", transliteration: "Lâ yuhibbullâhul-cehre bis-sûi minel-kavli illâ man zulim, ve kânallâhu semî'an alîmâ.", tr: "Allah, zulme uğrayan kimse hariç, kötü sözün açıkça söylenmesini sevmez; Allah işiten ve bilendir.", en: "Allah does not like the public mention of evil except by one who has been wronged. And ever is Allah Hearing and Knowing.", tafsir: "Kötülüğü açıkça dile getirme yasağı, zulme uğrayanın şikayetiyle sınırlandırılmıştır. Bu, ifade özgürlüğünün meşru sınırını ortaya koyar: adaletsizliğe karşı sesini yükseltmek haktır; boş yere aşağılamak ise değil." },
+      { ref: "42:40", arabic: "وَجَزَاءُ سَيِّئَةٍ سَيِّئَةٌ مِّثْلُهَا فَمَنْ عَفَا وَأَصْلَحَ فَأَجْرُهُ عَلَى اللَّهِ", transliteration: "Ve cezâu seyyiatin seyyietun misluhâ, femen afâ ve aslaha fe-ecruhu alallâh.", tr: "Kötülüğün karşılığı misli bir kötülüktür; ama kim affeder ve ıslah ederse, onun mükafatı Allah'a aittir.", en: "And the retribution for an evil act is an evil one like it, but whoever pardons and makes reconciliation — his reward is [due] from Allah.", tafsir: "Adalet ile fazilet arasındaki tercih özgürlüğü. Misliyle karşılık haktır; af ise fazilettir ve mükafatı Allah'a aittir. Bu denge İslam hukukunun temel adalet-merhamet dengesini yansıtır." },
+      { ref: "51:59", arabic: "فَإِنَّ لِلَّذِينَ ظَلَمُوا ذَنُوبًا مِّثْلَ ذَنُوبِ أَصْحَابِهِمْ فَلَا يَسْتَعْجِلُونِ", transliteration: "Fe-inne lilledhîne zalemû dhênûben misle dhênûbi ashâbihim felâ yesta'cilûn.", tr: "Zulmedenlere, arkadaşlarının payı gibi bir pay vardır; bana acele etmesinler.", en: "And indeed, for those who have wronged is a portion [of punishment] like the portion of their companions, so let them not impatiently urge Me.", tafsir: "Zalimler için ilahi hesaplaşmanın geleceğine kesin bir uyarı. Geçmiş kavimlerin helaki, geleceği için de bir örnek teşkil eder. Allah'ın 'acele etmemelerini' bildirmesi, ilahi cezanın kesin fakat vakitli olduğuna işarettir." },
+      { ref: "61:2", arabic: "يَا أَيُّهَا الَّذِينَ آمَنُوا لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ", transliteration: "Yâ eyyuhellezîne âmenû lime tekûlûne mâ lâ tef'alûn.", tr: "Ey iman edenler! Yapmadığınız şeyi neden söylüyorsunuz?", en: "O you who have believed, why do you say what you do not do?", tafsir: "Söz-eylem çelişkisi, imanın en büyük çelişkilerinden biridir. Soru cümlesi olan bu ifade bir kınama ve uyarıdır. Müslümanın sözü ile davranışının örtüşmesi, güvenilirlik ve ihlas için zorunludur." },
+      { ref: "61:3", arabic: "كَبُرَ مَقْتًا عِندَ اللَّهِ أَن تَقُولُوا مَا لَا تَفْعَلُونَ", transliteration: "Kebure makten indallâhi en tekûlû mâ lâ tef'alûn.", tr: "Yapmadığınız şeyi söylemeniz Allah katında büyük bir gazabı gerektirmektedir.", en: "Great is hatred in the sight of Allah that you say what you do not do.", tafsir: "'Kebure maktâ' son derece güçlü bir ifade; Allah'ın nefret ettiği davranışlardan biri olarak nitelendirilmektedir. Bu, sözün eylemle desteklenmesinin ahlaki bir zorunluluk olduğunu en açık biçimiyle ifade eder." },
+    ]
+  }
+];
+
+// ── LANG STATE ──
+let currentLang = 'tr';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('btn-tr').classList.toggle('active', lang === 'tr');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  updateUIText();
+  renderAll(document.getElementById('searchInput').value);
+}
+
+function updateUIText() {
+  const isTr = currentLang === 'tr';
+  document.getElementById('main-title').textContent = isTr ? '📖 Tefsir Rehberi' : '📖 Tafsir Guide';
+  document.getElementById('main-subtitle').textContent = isTr ? '✦ Kuran-ı Kerim Ayet Tefsiri ✦' : '✦ Quranic Verse Commentary ✦';
+  document.getElementById('stat-text').textContent = isTr ? 'Ayet Rehberi' : 'Verse Guide';
+  document.getElementById('stat-groups').childNodes[0].textContent = isTr ? 'Gruplar: ' : 'Groups: ';
+  document.getElementById('stat-verses').childNodes[0].textContent = isTr ? 'Ayetler: ' : 'Verses: ';
+  document.getElementById('nav-label').textContent = isTr ? 'GRUPLAR ›' : 'GROUPS ›';
+  document.getElementById('searchInput').placeholder = isTr ? '🔍  Ayet, sure veya konu ara...' : '🔍  Search verses, surahs or topics...';
+  document.getElementById('footer-text').innerHTML = isTr ?
+    '✦ Tefsir Rehberi — Kuran-ı Kerim Çalışma Aracı ✦<br><span style="opacity:0.6">Bilgi kaynağı: Klasik tefsir eserleri (Taberî, İbn Kesîr, Elmalılı, Diyanet)</span>' :
+    '✦ Tafsir Guide — Quran Study Tool ✦<br><span style="opacity:0.6">Sources: Classical tafsir works (Tabari, Ibn Kathir, Elmalili, Diyanet)</span>';
+}
+
+function renderAll(filter = '') {
+  const main = document.getElementById('main-content');
+  const nav = document.getElementById('nav-links');
+  nav.innerHTML = '';
+  main.innerHTML = '';
+
+  let totalVerses = 0;
+  let visibleGroups = 0;
+
+  GROUPS.forEach(group => {
+    const q = filter.toLowerCase();
+    const matchedVerses = group.verses.filter(v => {
+      if (!q) return true;
+      return (
+        v.ref.toLowerCase().includes(q) ||
+        v.arabic.includes(filter) ||
+        v.transliteration.toLowerCase().includes(q) ||
+        v.tr.toLowerCase().includes(q) ||
+        v.en.toLowerCase().includes(q) ||
+        v.tafsir.toLowerCase().includes(q) ||
+        group.title.tr.toLowerCase().includes(q) ||
+        group.title.en.toLowerCase().includes(q)
+      );
+    });
+
+    if (matchedVerses.length === 0) return;
+    visibleGroups++;
+    totalVerses += matchedVerses.length;
+
+    // Nav link
+    const a = document.createElement('a');
+    a.href = '#' + group.id;
+    a.textContent = currentLang === 'tr' ? group.title.tr : group.title.en;
+    nav.appendChild(a);
+
+    // Section
+    const sec = document.createElement('div');
+    sec.className = 'section-group';
+    sec.id = group.id;
+
+    const header = document.createElement('div');
+    header.className = 'section-header';
+    header.innerHTML = `
+      <span class="section-icon">${group.icon}</span>
+      <div class="section-title-wrap">
+        <div class="section-title">${currentLang === 'tr' ? group.title.tr : group.title.en}</div>
+        <div class="section-title-en">${currentLang === 'tr' ? group.title.en : group.title.tr}</div>
+      </div>
+      <span class="section-count">${matchedVerses.length} ${currentLang === 'tr' ? 'ayet' : 'verses'}</span>
+      <span class="toggle-arrow">▼</span>
+    `;
+
+    const body = document.createElement('div');
+    body.className = 'section-body';
+
+    matchedVerses.forEach(v => {
+      const card = document.createElement('div');
+      card.className = 'verse-card';
+
+      const tabsHtml = `
+        <div class="verse-tabs">
+          <button class="vtab active" onclick="switchTab(this,'${v.ref.replace(':','-')}-tr')">🇹🇷 Türkçe</button>
+          <button class="vtab" onclick="switchTab(this,'${v.ref.replace(':','-')}-en')">🇬🇧 English</button>
+          <button class="vtab" onclick="switchTab(this,'${v.ref.replace(':','-')}-taf')">📖 ${currentLang === 'tr' ? 'Tefsir' : 'Commentary'}</button>
+        </div>
+        <div class="vtab-content active" id="${v.ref.replace(':','-')}-tr">
+          <p class="verse-tr-text">${v.tr}</p>
+        </div>
+        <div class="vtab-content" id="${v.ref.replace(':','-')}-en">
+          <p class="verse-en-text">${v.en}</p>
+        </div>
+        <div class="vtab-content" id="${v.ref.replace(':','-')}-taf">
+          <div class="verse-tafsir">${v.tafsir}</div>
+        </div>
+      `;
+
+      card.innerHTML = `
+        <div class="verse-ref">📍 ${v.ref}</div>
+        <div class="verse-arabic">${v.arabic}</div>
+        <div class="verse-transliteration">◦ ${v.transliteration}</div>
+        ${tabsHtml}
+      `;
+      body.appendChild(card);
+    });
+
+    header.addEventListener('click', () => {
+      body.classList.toggle('collapsed');
+      header.querySelector('.toggle-arrow').textContent = body.classList.contains('collapsed') ? '▶' : '▼';
+    });
+
+    sec.appendChild(header);
+    sec.appendChild(body);
+    main.appendChild(sec);
+  });
+
+  if (visibleGroups === 0) {
+    main.innerHTML = `<div class="no-results">✿ ${currentLang === 'tr' ? 'Sonuç bulunamadı.' : 'No results found.'} ✿</div>`;
+  }
+
+  document.getElementById('grp-count').textContent = visibleGroups;
+  document.getElementById('ver-count').textContent = totalVerses;
+}
+
+function switchTab(btn, contentId) {
+  const card = btn.closest('.verse-card');
+  card.querySelectorAll('.vtab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.vtab-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(contentId).classList.add('active');
+}
+
+function filterContent(val) {
+  renderAll(val);
+}
+
+// Init
+renderAll();
+
+// Count stats
+let total = 0;
+GROUPS.forEach(g => total += g.verses.length);
+document.getElementById('ver-count').textContent = total;
+document.getElementById('grp-count').textContent = GROUPS.length;
+</script>
+</body>
+</html>
